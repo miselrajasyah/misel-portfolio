@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Misel Rajasyah Hadi Putra | Portofolio Pengembang Game Edukasi &amp; EdTech</title>
+  <meta name="description" content="Portofolio Misel Rajasyah Hadi Putra: mahasiswa Pendidikan Matematika UNESA, pengembang game edukasi dan EdTech, calon mahasiswa MSc Computer Science.">
+  <meta name="theme-color" content="#05070a">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Misel Rajasyah Hadi Putra | Educational Game &amp; EdTech Developer">
+  <meta property="og:description" content="Mathematics Education student, EdTech developer and game builder. 9 publications, 4 registered copyrights, 20 awards.">
+  <meta property="og:image" content="assets/img/full/photo-portrait.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/svg/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="shortcut icon" href="assets/svg/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/comic.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/overlays.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <noscript><style>#intro{display:none}</style></noscript>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Misel Rajasyah Hadi Putra","jobTitle":"Educational Game and EdTech Developer","email":"mailto:miselrajasyah@gmail.com","url":"https://s.id/misel_portfolio","alumniOf":{"@type":"CollegeOrUniversity","name":"Universitas Negeri Surabaya"},"sameAs":["https://www.linkedin.com/in/misel-rajasyah-hadi-putra","https://www.instagram.com/rubik.cheng/"]}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Lewati ke konten utama</a>
+
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Intro">
+    <div class="intro-fog f1" aria-hidden="true"></div>
+    <div class="intro-fog f2" aria-hidden="true"></div>
+    <div class="intro-rain" aria-hidden="true"></div>
+    <div class="intro-city" aria-hidden="true"></div>
+    <div class="intro-beam" aria-hidden="true"></div>
+    <div class="intro-disc" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><use href="#i-bat"/></svg>
+    </div>
+    <div class="intro-copy">
+      <p class="intro-l1" data-i18n="intro.l1">Sinyal diterima</p>
+      <p class="intro-l2" data-i18n="intro.l2">Membuka dossier</p>
+      <p class="intro-l3" data-i18n="intro.hint">Sentuh atau klik di mana saja untuk menyalakan musik tema</p>
+    </div>
+    <button id="intro-skip" class="btn btn-ghost intro-skip" type="button" data-i18n="intro.skip">Lewati intro</button>
+    <div class="intro-panel a" aria-hidden="true"></div>
+    <div class="intro-panel b" aria-hidden="true"></div>
+  </div>
+
+  <div id="flight" class="flight" aria-hidden="true">
+    <canvas id="flight-fx"></canvas>
+    <div class="flight-edge"></div>
+    <svg class="flight-wing" viewBox="0 0 400 160" focusable="false"><use href="#i-wing"/></svg>
+  </div>
+
+  <div class="atmos" aria-hidden="true">
+    <div class="fog f1"></div><div class="fog f2"></div><div class="fog f3"></div>
+    <canvas id="rain"></canvas>
+  </div>
+
+  <button id="logo" class="emblem" type="button" data-i18n-attr="aria-label:logo.label" aria-label="Kembali ke sampul" onclick="window.scrollTo({top:0})">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-crest"/></svg>
+  </button>
+
+  <aside id="alt" class="alt" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-attr="aria-label:alt.label" aria-label="Progres gulir halaman">
+    <span class="alt-cap" data-i18n="alt.cap" aria-hidden="true">ALT</span>
+    <div class="alt-rail" aria-hidden="true"></div>
+    <div id="alt-ticks" aria-hidden="true"></div>
+    <div class="alt-mark" aria-hidden="true"><b id="alt-val">0000</b><i></i></div>
+  </aside>
+
+  <nav id="belt" class="belt" data-i18n-attr="aria-label:belt.label" aria-label="Utility belt: navigasi">
+    <button id="belt-toggle" class="belt-core" type="button" aria-expanded="false" aria-controls="nav belt-tools" data-i18n-attr="aria-label:belt.toggle" aria-label="Buka utility belt">
+      <span class="plate" aria-hidden="true"></span>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-bat"/></svg>
+    </button>
+    <ul id="nav" class="belt-ring">
+        <li><a href="#cover" data-sec="cover"><svg class="ico" aria-hidden="true"><use href="#i-n-cover"/></svg><span class="belt-l" data-i18n="nav.cover">Sampul</span></a></li>
+        <li><a href="#profile" data-sec="profile"><svg class="ico" aria-hidden="true"><use href="#i-n-profile"/></svg><span class="belt-l" data-i18n="nav.profile">Profil</span></a></li>
+        <li><a href="#skills" data-sec="skills"><svg class="ico" aria-hidden="true"><use href="#i-n-skills"/></svg><span class="belt-l" data-i18n="nav.skills">Kompetensi</span></a></li>
+        <li><a href="#missions" data-sec="missions"><svg class="ico" aria-hidden="true"><use href="#i-n-missions"/></svg><span class="belt-l" data-i18n="nav.missions">Misi</span></a></li>
+        <li><a href="#archive" data-sec="archive"><svg class="ico" aria-hidden="true"><use href="#i-n-archive"/></svg><span class="belt-l" data-i18n="nav.archive">Arsip</span></a></li>
+        <li><a href="#gallery" data-sec="gallery"><svg class="ico" aria-hidden="true"><use href="#i-n-gallery"/></svg><span class="belt-l" data-i18n="nav.gallery">Galeri</span></a></li>
+        <li><a href="#dossier" data-sec="dossier"><svg class="ico" aria-hidden="true"><use href="#i-n-dossier"/></svg><span class="belt-l" data-i18n="nav.dossier">Dossier</span></a></li>
+        <li><a href="#contact" data-sec="contact"><svg class="ico" aria-hidden="true"><use href="#i-n-contact"/></svg><span class="belt-l" data-i18n="nav.contact">Kontak</span></a></li>
+    </ul>
+    <div id="belt-tools" class="belt-tools">
+      <div id="lang-switch" class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Pilih bahasa">
+        <button type="button" data-lang="id" lang="id" aria-pressed="false">ID</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+      </div>
+      <button id="music-btn" class="icon-btn" type="button" aria-pressed="true" data-i18n-attr="title:music.toggle;aria-label:music.toggle" title="Musik tema" aria-label="Musik tema">
+        <svg class="ico on" aria-hidden="true"><use href="#i-music"/></svg>
+        <svg class="ico off" aria-hidden="true"><use href="#i-music-off"/></svg>
+        <span class="sr-only sr-text"></span>
+      </button>
+      <button id="sound-btn" class="icon-btn" type="button" aria-pressed="true" data-i18n-attr="title:sound.toggle;aria-label:sound.toggle" title="Efek suara" aria-label="Efek suara">
+        <svg class="ico on" aria-hidden="true"><use href="#i-sound"/></svg>
+        <svg class="ico off" aria-hidden="true"><use href="#i-mute"/></svg>
+        <span class="sr-only sr-text"></span>
+      </button>
+    </div>
+    <p id="belt-now" class="belt-now" aria-hidden="true"><b>01</b><span>Sampul</span></p>
+  </nav>
+
+  <main id="main">
+    <section id="cover" class="cover" aria-labelledby="hero-title">
+      <div class="cover-sky" aria-hidden="true"><div class="cover-beam"></div><svg class="cover-emblem" viewBox="0 0 100 100"><use href="#i-bat"/></svg><div class="cover-skyline"></div></div>
+      <div class="wrap cover-grid">
+        <div class="cover-copy">
+          <p class="sticker" data-i18n="hero.tag">Dossier karier 2026</p>
+          <h1 id="hero-title" class="hero-title">
+            <span class="ht l1">Misel</span>
+            <span class="ht l2">Rajasyah</span>
+            <span class="ht l3">Hadi Putra</span>
+          </h1>
+          <p class="hero-role" data-i18n="hero.role">Pengembang Game Edukasi &amp; EdTech</p>
+          <p class="hero-sub" data-i18n="hero.sub">Melamar MSc Computer Science di Universitas Indonesia, NUS, dan universitas luar negeri</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#missions" data-i18n="hero.cta1">Jelajahi 8 Misi Karya (KPPH)</a>
+            <a class="btn btn-silver" href="#archive" data-i18n="hero.cta2">Arsip 20 Penghargaan &amp; 4 HKI</a>
+            <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta3">Hubungi / Kolaborasi</a>
+          </div>
+          <button id="hero-video" class="vid-link" type="button">
+            <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>
+            <span data-i18n="hero.video">Putar video profil</span>
+          </button>
+        </div>
+        <figure class="cover-figure">
+          <div class="panel-shot" data-tilt>
+            <img src="assets/img/full/photo-portrait.webp" width="1000" height="1248" alt="" data-i18n-attr="alt:hero.photo" fetchpriority="high">
+            <span class="tilt-glare" aria-hidden="true"></span>
+          </div>
+          <figcaption class="caption-box"><span data-i18n="hero.cap">UNESA, Pendidikan Matematika</span></figcaption>
+        </figure>
+      </div>
+      <ul id="stats" class="wrap stats"></ul>
+    </section>
+
+    <section id="profile" class="sec sec-steel" aria-labelledby="profile-title">
+      <div class="wrap">
+        <header class="sec-head"><h2 id="profile-title" data-i18n="profile.title">Profil, kisah, dan visi</h2></header>
+        <div class="profile-grid">
+          <div class="profile-copy">
+            <p class="bubble" data-i18n="profile.lead"></p>
+            <p data-i18n="profile.p1"></p>
+            <p data-i18n="profile.p2"></p>
+          </div>
+          <blockquote class="philo">
+            <p class="philo-k" data-i18n="philo.label">Filosofi hidup</p>
+            <p class="philo-t" data-i18n="philo.text"></p>
+          </blockquote>
+        </div>
+        <h3 class="sub" data-i18n="story.title">Alur kisah</h3>
+        <ol id="story" class="story"></ol>
+        <p class="story-close" data-i18n="story.close"></p>
+
+        <h3 class="sub" data-i18n="target.title">Target studi lanjut</h3>
+        <div id="targets" class="targets"></div>
+        <p class="note planb" data-i18n="target.planb"></p>
+
+        <div class="ready-wrap">
+          <div>
+            <h3 class="sub" data-i18n="ready.title">Peta kesiapan</h3>
+          </div>
+          <div id="ready" class="ready"></div>
+        </div>
+
+        <div id="plan-box" class="plan-box">
+          <h3 class="sub" data-i18n="plan.title">Roadmap aplikasi</h3>
+          <ol id="plan" class="plan"></ol>
+          <p class="note" data-i18n="plan.note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="sec" aria-labelledby="skills-title">
+      <div class="wrap">
+        <header class="sec-head"><h2 id="skills-title" data-i18n="skills.title">Peta kompetensi dan WayneTech Toolkit</h2></header>
+        <h3 class="sub" data-i18n="skills.pillars">Empat pilar kompetensi</h3>
+        <div id="pillars" class="pillars"></div>
+        <h3 class="sub" data-i18n="skills.assess">Enam kompetensi assessment center</h3>
+        <ul id="assess" class="assess"></ul>
+        <div id="toolkit-box" class="toolkit-box">
+          <h3 class="sub" data-i18n="skills.toolkit">Toolkit teknis</h3>
+          <p class="note" data-i18n="skills.toolkitHint"></p>
+          <ul id="toolkit" class="toolkit"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="missions" class="sec sec-steel" aria-labelledby="missions-title">
+      <div class="wrap">
+        <header class="sec-head"><h2 id="missions-title" data-i18n="missions.title">Mission select: 8 karya unggulan</h2><p class="lead" data-i18n="missions.note"></p></header>
+        <div id="mfilters" class="chips" role="group" data-i18n-attr="aria-label:missions.filter" aria-label="Filter kategori misi"></div>
+        <div id="mgrid" class="mgrid"></div>
+      </div>
+    </section>
+
+    <section id="archive" class="sec" aria-labelledby="archive-title">
+      <div class="wrap">
+        <header class="sec-head"><h2 id="archive-title" data-i18n="archive.title">Arsip lengkap</h2><p class="lead" data-i18n="archive.lead"></p></header>
+        <div id="archive-tabs" class="tabs" role="tablist" data-i18n-attr="aria-label:archive.tabs" aria-label="Pilih bagian arsip"></div>
+        <div id="archive-panels"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="sec sec-steel" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <header class="sec-head"><h2 id="gallery-title" data-i18n="gallery.title">Galeri aksi</h2><p class="lead" data-i18n="gallery.lead"></p></header>
+        <h3 class="sub" data-i18n="video.title">Video profil</h3>
+        <p class="note" data-i18n="video.lead"></p>
+        <div id="videos" class="videos"></div>
+        <div id="gfilters" class="chips" role="group" data-i18n-attr="aria-label:gallery.filter" aria-label="Filter galeri"></div>
+        <ul id="ggrid" class="ggrid"></ul>
+      </div>
+    </section>
+
+    <section id="dossier" class="sec" aria-labelledby="dossier-title">
+      <div class="wrap">
+        <header class="sec-head"><h2 id="dossier-title" data-i18n="dossier.title">Dossier portofolio dan CV</h2><p class="lead" data-i18n="dossier.lead"></p></header>
+        <div id="book" class="book"></div>
+        <h3 class="sub" data-i18n="cv.title">Curriculum Vitae</h3>
+        <div id="cvs" class="cvs"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="sec sec-steel" aria-labelledby="contact-title">
+      <div class="wrap">
+        <header class="sec-head"><h2 id="contact-title" data-i18n="contact.title">Kontak dan kolaborasi</h2><p class="lead" data-i18n="contact.lead"></p></header>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <ul id="contact-links" class="clinks"></ul>
+            <figure class="qr">
+              <img src="assets/svg/qr-portfolio.svg" width="132" height="132" alt="" data-i18n-attr="alt:contact.qrAlt">
+              <figcaption data-i18n="contact.qr"></figcaption>
+            </figure>
+          </div>
+          <form id="contact-form" class="cform" novalidate>
+            <div class="field"><label for="cf-name" data-i18n="contact.name">Nama</label><input id="cf-name" name="name" type="text" autocomplete="name" aria-describedby="cf-name-err" required><p id="cf-name-err" class="field-err"></p></div>
+            <div class="field"><label for="cf-email" data-i18n="contact.email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" aria-describedby="cf-email-err" required><p id="cf-email-err" class="field-err"></p></div>
+            <div class="field"><label for="cf-msg" data-i18n="contact.msg">Pesan</label><textarea id="cf-msg" name="message" rows="6" aria-describedby="cf-msg-err" required></textarea><p id="cf-msg-err" class="field-err"></p></div>
+            <button class="btn btn-primary" type="submit" data-i18n="contact.send">Kirim pesan</button>
+            <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <p class="foot-quote" data-i18n="philo.text"></p>
+      <p class="foot-small">&copy; <span id="year"></span> Misel Rajasyah Hadi Putra. <span data-i18n="footer.rights"></span></p>
+      <p class="foot-small" data-i18n="footer.privacy"></p>
+      <a id="to-top" class="btn btn-ghost btn-sm" href="#cover" data-i18n="footer.top">Kembali ke atas</a>
+    </div>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-bat" viewBox="0 0 100 100"><path fill="currentColor" d="M50 24 L54 11 L58 26 L63 31 L88 21 L99 41 L88 44 L95 63 L82 56 L80 77 L68 60 L60 68 L50 62 L40 68 L32 60 L20 77 L18 56 L5 63 L12 44 L1 41 L12 21 L37 31 L42 26 L46 11Z"/></symbol>
+      <symbol id="i-crest" viewBox="0 0 100 100"><path fill="#0d131d" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M50 3 L92 26 V74 L50 97 L8 74 V26Z"/><path fill="none" stroke="currentColor" stroke-width=".9" opacity=".55" d="M50 9 L87 29 V71 L50 91 L13 71 V29Z"/><g transform="translate(50 50) scale(.66) translate(-50 -46)"><path fill="currentColor" d="M50 24 L54 11 L58 26 L63 31 L88 21 L99 41 L88 44 L95 63 L82 56 L80 77 L68 60 L60 68 L50 62 L40 68 L32 60 L20 77 L18 56 L5 63 L12 44 L1 41 L12 21 L37 31 L42 26 L46 11Z"/></g></symbol>
+      <symbol id="i-wing" viewBox="0 0 400 160"><path fill="currentColor" d="M200 50 L208 34 L214 54 L222 62 L262 44 L330 18 L398 6 L374 52 L398 70 L350 84 L376 128 L318 96 L322 150 L272 104 L236 118 L200 104 L164 118 L128 104 L78 150 L82 96 L24 128 L50 84 L2 70 L26 52 L2 6 L70 18 L138 44 L178 62 L186 54 L192 34Z"/></symbol>
+      <symbol id="i-n-cover" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><circle cx="12" cy="12" r="5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></g><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+      <symbol id="i-n-profile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><circle cx="9.5" cy="10.5" r="2.3"/><path d="M5.8 17c.6-2.2 2-3.2 3.7-3.2s3.1 1 3.7 3.2M14.5 9.5h4M14.5 13h4"/></g></symbol>
+      <symbol id="i-n-skills" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2.5l8 4.5v10l-8 4.5-8-4.5V7z"/><circle cx="12" cy="12" r="3"/><path d="M12 2.5v6.5M12 15v6.5M4 7l5.5 3.2M14.5 13.8 20 17"/></g></symbol>
+      <symbol id="i-n-missions" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2.5 20 6v6c0 4.6-3.2 8-8 9.5C7.2 20 4 16.6 4 12V6z"/><path d="m8.5 12 2.4 2.4 4.6-5"/></g></symbol>
+      <symbol id="i-n-archive" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 6h17v4h-17zM5 10v9.5h14V10M9.5 14h5"/></g></symbol>
+      <symbol id="i-n-gallery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3 8.2 10M20 8l-7.6.5M19.8 16 15 10M12 21l3.8-7M4 16l7.6-.5M4.2 8 9 14"/></g></symbol>
+      <symbol id="i-n-dossier" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 6.5C9.5 4.6 6.5 4.4 3.5 5v13c3-.6 6-.4 8.5 1.5 2.5-1.9 5.5-2.1 8.5-1.5V5c-3-.6-6-.4-8.5 1.5zM12 6.5v13"/></g></symbol>
+      <symbol id="i-n-contact" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13" r="2"/><path d="M7.8 8.8a6 6 0 0 0 0 8.4M16.2 8.8a6 6 0 0 1 0 8.4M4.8 5.8a10 10 0 0 0 0 14.4M19.2 5.8a10 10 0 0 1 0 14.4M12 15v6"/></g></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="square"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></g></symbol>
+      <symbol id="i-music-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="square"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/><path d="M3 3l18 18"/></g></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M14 4h6v6m0-6-9 9M18 14v6H4V6h6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" d="M5 12h14"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M4 4v6h6M5 14a8 8 0 1 0 2-7L4 10"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M5 5l14 14M19 5 5 19"/></symbol>
+      <symbol id="i-chev-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M15 4 7 12l8 8"/></symbol>
+      <symbol id="i-chev-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M9 4l8 8-8 8"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4l14 8-14 8z"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM19 19h2v2h-2z"/></symbol>
+      <symbol id="i-cube" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12 3 7M12 12v10"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" d="M16 9l6 6M22 9l-6 6"/></symbol>
+    </defs>
+  </svg>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
