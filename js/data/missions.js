@@ -146,8 +146,8 @@ export const missions = [
       { v: '5', l: L('bulan', 'months', 'か月') }
     ],
     tech: ['E-learning', 'Gamification', 'UI/UX review', 'Platform testing'],
-    note: L('Materi perusahaan: dibagikan hanya atas izin perusahaan.', 'Company material: shared only with the company\'s permission.', '会社の資料のため、会社の許可がある場合のみ共有します。'),
-    images: []
+    note: L('Sertifikat magang MSIB Batch 3 (28 Des 2025), 6 pelatihan soft skill (Sep sampai Okt 2025), pelatihan English for Business Professionals & AI, dan dokumentasi Independent Study. Materi modul perusahaan dibagikan hanya atas izin perusahaan.', 'MSIB Batch 3 internship certificate (28 Dec 2025), 6 soft skill trainings (Sep to Oct 2025), the English for Business Professionals & AI course, and Independent Study documentation. The module itself is company material, shared only with the company\'s permission.', 'MSIB第3期のインターン修了証(2025年12月28日)、ソフトスキル研修6件(2025年9〜10月)、English for Business Professionals & AI研修、Independent Studyの記録です。教材そのものは会社の資料のため、会社の許可がある場合のみ共有します。'),
+    images: ['vinix-magang-msib', 'vinix-english-ai', 'vinix-sf-1', 'vinix-sf-2', 'vinix-sf-3', 'vinix-sf-4', 'vinix-sf-5', 'vinix-sf-6', 'vinix-independent-study']
   },
   {
     id: 'm05',

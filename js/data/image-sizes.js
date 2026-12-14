@@ -1,4 +1,13 @@
 export const IMG_SIZE = {
+  'vinix-magang-msib': [1500, 1060],
+  'vinix-sf-1': [1500, 1060],
+  'vinix-sf-2': [1500, 1060],
+  'vinix-sf-3': [1500, 1060],
+  'vinix-sf-4': [1500, 1060],
+  'vinix-sf-5': [1500, 1060],
+  'vinix-sf-6': [1500, 1060],
+  'vinix-english-ai': [1500, 1060],
+  'vinix-independent-study': [257, 477],
   'act-mcrlrp': [1500, 1061],
   'act-uniom': [1500, 1061],
   'cred-aus-badge': [400, 380],

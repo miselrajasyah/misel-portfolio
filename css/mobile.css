@@ -1,0 +1,92 @@
+/* ===== Mobile-first rebuild (<=700px): one clean column, no overlapping chrome ===== */
+@media (max-width:700px){
+  :root{--mx:1.1rem}
+  html{scroll-padding-top:12px}
+  body{padding-bottom:84px;font-size:1rem;line-height:1.6}
+  .wrap{width:calc(100% - 2.2rem)}
+
+  /* decorative chrome that collides with content */
+  .emblem,.alt,.road,.ink,.panel-halftone,.tile-sp,.flight{display:none!important}
+  .halftone::after{display:none}
+  [data-rv]{translate:none;rotate:none}
+
+  /* fixed dock: belt left, guide right, both small and clear of the text */
+  .belt{left:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+  .belt-core{width:52px;height:52px}
+  .belt-core::after{display:none}
+  .guide-dock{width:52px;height:52px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+
+  /* sections */
+  .sec{padding:3rem 0 2.6rem}
+  .sec-head{margin-bottom:1.5rem;gap:.6rem}
+  .sec-head::before{font-size:1rem}
+  .sec-head h2{font-size:clamp(1.85rem,9vw,2.4rem);line-height:1.04;text-shadow:2px 2px 0 var(--ink)}
+  html[lang=ja] .sec-head h2{font-size:clamp(1.5rem,7vw,1.9rem);text-shadow:1px 1px 0 var(--ink)}
+  .sec-head::after{width:96px;height:3px}
+  .sec-head p,.sec-lead{font-size:1rem}
+
+  /* cover */
+  .cover{min-height:0;padding:2rem 0 2.4rem;gap:1.6rem}
+  .cover-grid{gap:1.4rem}
+  .cover-figure{width:min(78%,300px);margin:0 auto;justify-self:center;order:-1}
+  .cover-figure .caption-box{left:0;bottom:.8rem;font-size:.68rem;letter-spacing:.08em;max-width:calc(100% - 1rem)}
+  .hero-title{font-size:clamp(2.7rem,15vw,4rem);margin:.7rem 0 1rem;line-height:.9}
+  .hero-role{font-size:1.05rem;max-width:none}
+  .hero-sub{font-size:1rem}
+  .cta-row{display:grid;gap:.7rem}
+  .cta-row .btn{width:100%;justify-content:center}
+  .stats{grid-template-columns:1fr 1fr;gap:.7rem}
+  .stat{padding:.7rem .8rem}
+  .stat-n{font-size:2.1rem}
+  .stat-l{font-size:.66rem}
+
+  /* cards: calmer, tighter */
+  .panel-shot{padding:6px;box-shadow:6px 6px 0 rgba(100,166,189,.2),0 16px 30px rgba(0,0,0,.5)}
+  .story-panel,.plan-step,.target,.pillar,.philo,.ready-detail{padding:1.1rem 1.1rem 1.2rem;min-height:0;box-shadow:none}
+  .story-panel h4,.plan-step h4,.target h4{font-size:1.3rem}
+  .pillar h4{font-size:1.3rem}
+  .bubble{font-size:1.05rem;padding:1rem 1.1rem;box-shadow:5px 5px 0 rgba(100,166,189,.25)}
+  .philo-t{font-size:1.4rem}
+  .story,.pillars,.targets,.plan,.assess,.profile-grid{gap:.9rem}
+  .ready-stage{max-width:360px;margin-inline:auto}
+  .ready-node{font-size:max(.62rem,2.9cqw);letter-spacing:0;padding:.3rem .2rem;width:33cqw}
+  .plan-track{display:none}
+
+  /* mission tiles: picture on top, text below (no text over the image) */
+  .mgrid{display:grid;grid-template-columns:1fr;gap:1rem}
+  .tile,.tile[class]{min-height:0;display:flex;flex-direction:column;background:var(--graphite);border:1px solid var(--glass-2)}
+  .tile-in{position:relative;inset:auto;height:auto;padding-top:215px;overflow:hidden}
+  .tile-bg{inset:0 auto auto 0;width:100%;height:215px;transform:none}
+  .tile-bg--none{height:215px}
+  .tile-fg{top:107px;max-height:195px;max-width:calc(100% - 24px)}
+  .tile-lock{top:107px}
+  .tile-ht{inset:0 0 auto 0;height:215px}
+  .tile-body{position:static;inset:auto;background:none;padding:.9rem 1rem 1.1rem;gap:.45rem}
+  .tile-title{font-size:1.25rem;max-width:none;-webkit-line-clamp:4;text-shadow:none}
+  html[lang=ja] .tile-title{font-size:1.1rem}
+  .tile-num{top:.6rem;right:.6rem;width:3rem;height:3rem;font-size:1.3rem}
+  .tile-ht{opacity:.3}
+
+  /* archive: awards, copyrights, publications */
+  .award{grid-template-columns:1fr;gap:.5rem;padding:1rem}
+  .hki-grid,.cvs,.prog{grid-template-columns:1fr}
+  .hki-card,.cv{grid-template-columns:1fr;gap:.9rem}
+  .hki-th,.cv-th{max-width:none;width:100%}
+  .cv-th{aspect-ratio:auto}
+
+  /* gallery + dossier */
+  .gallery,.gal-grid{gap:.6rem}
+  .cv-acts,.btn-row{display:grid;gap:.6rem}
+  .cv-acts .btn{width:100%;justify-content:center}
+  .contact-grid{gap:1.2rem}
+  .crow{padding:.9rem}
+
+  /* overlays */
+  .vw-stage{padding:3.6rem .25rem 0}
+  .belt-tools{left:62px;bottom:0}
+  .lang-switch button{min-width:38px;height:38px}
+}
+@media (max-width:380px){
+  .stats{grid-template-columns:1fr}
+  .hero-title{font-size:2.5rem}
+}

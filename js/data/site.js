@@ -7,7 +7,7 @@ export const site = {
   phoneWa: '6281327201062',
   linkedin: 'https://www.linkedin.com/in/misel-rajasyah-hadi-putra',
   portfolio: 'https://s.id/misel_portfolio',
-  instagram: 'https://www.instagram.com/miselrajasyah/',
+  instagram: 'https://www.instagram.com/rubik.cheng/',
   stats: [
     { key: 'gpa', value: 3.8, decimals: 2, suffix: '' },
     { key: 'pub', value: 9, decimals: 0, suffix: '' },
