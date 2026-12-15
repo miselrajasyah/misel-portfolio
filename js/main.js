@@ -12,6 +12,7 @@ import { sfx, setIntensity } from './modules/sound.js';
 import { subscribeAll, cmsConfigured } from './modules/cms.js';
 import * as viewer from './modules/viewer.js';
 import { store } from './modules/store.js';
+import { initBook } from './modules/book.js';
 
 const syncLangButtons = () => {
   $$('#lang-switch button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === getLang() ? 'true' : 'false'));
@@ -76,6 +77,7 @@ const boot = async () => {
   initTilt();
   initGuide();
   initContact();
+  initBook();
   bindVault();
 
   $('#hero-video').addEventListener('click', (e) => {
@@ -84,7 +86,7 @@ const boot = async () => {
   });
 
   $('#year').textContent = String(new Date().getFullYear());
-  $('#to-top').addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  $('#to-top').addEventListener('click', (e) => { e.preventDefault(); if (window.cbHome && document.documentElement.classList.contains('cb')) { window.cbHome(); return; } window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && missionOpen()) closeMission(); });
 
