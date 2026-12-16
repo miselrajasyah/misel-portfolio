@@ -1,38 +1,37 @@
 @media (max-width:1100px){
   .stats{grid-template-columns:repeat(3,1fr)}
   .targets{grid-template-columns:1fr 1fr}
-  .plan{grid-template-columns:1fr 1fr}
+  .plan{grid-template-columns:1fr 1fr;gap:1rem}
+  .plan-step,.plan-step:first-child,.plan-step.ps-4{clip-path:none;margin-left:0;min-height:0;padding:1.4rem}
   .award{grid-template-columns:90px 1fr}
   .award-certs,.award-none{grid-column:2}
-  .hki-grid,.cvs{grid-template-columns:minmax(0,1fr)}
-  .alt-tick{display:none}
+  .hki-grid,.cvs{grid-template-columns:1fr}
 }
 @media (max-width:900px){
   .cover-grid{grid-template-columns:1fr}
-  .cover-figure{width:min(100%,320px);justify-self:start;margin-left:.5rem;order:-1}
-  .cover{padding-top:5.5rem}
+  .cover-figure{width:min(100%,340px);justify-self:start;margin-left:.5rem;order:-1}
+  .cover{padding-top:calc(var(--header-h) + 1.2rem)}
   .profile-grid,.contact-grid,.ready{grid-template-columns:1fr}
-  .story{grid-template-columns:1fr}
+  .story{grid-template-columns:1fr;gap:1rem}
+  .story-panel.sp-1,.story-panel.sp-2,.story-panel.sp-3{clip-path:none;margin-left:0;min-height:0;padding:1.4rem}
   .pillars{grid-template-columns:1fr}
   .pillar:nth-child(n){grid-column:auto}
   .assess{grid-template-columns:1fr 1fr}
   .mgrid{grid-template-columns:1fr;grid-auto-rows:auto}
-  .tile,.tile[class]{grid-column:auto;grid-row:auto;min-height:250px}
+  .tile,.tile[class]{grid-column:auto;grid-row:auto;min-height:230px}
   .kpgrid,.mdos-row{grid-template-columns:1fr}
-  .mdos-scroll{padding:1.4rem 1rem 2.4rem 1.2rem}
+  .mdos-scroll{padding:1.4rem 1rem 2.4rem 1.6rem}
+  .mdos-sheet{clip-path:polygon(20px 0,100% 0,100% 100%,0 100%)}
   .mdos-head{grid-template-columns:1fr;padding-right:3.5rem}
-  .mdos-num{width:5.2rem;height:5.2rem;font-size:2.4rem}
+  .mdos-num{width:5.5rem;height:5.5rem;font-size:2.6rem}
   .vw-stage{padding:4.2rem .5rem 0}
   .vw-nav{width:42px;height:60px}
   .vault-grid{grid-template-columns:1fr}
   .prog{grid-template-columns:1fr}
-  .sec-head h2{max-width:none}
 }
 @media (max-width:600px){
+  :root{--cut:22px}
   body{font-size:1rem}
-  .emblem{width:44px;height:44px}
-  .alt{width:38px;height:40vh}
-  .alt-mark b{font-size:.8rem}
   .stats{grid-template-columns:1fr 1fr}
   .stat:last-child{grid-column:1/-1}
   .targets,.plan,.assess{grid-template-columns:1fr}
@@ -43,37 +42,26 @@
   .crow{grid-template-columns:auto 1fr}
   .crow .btn{grid-column:1/-1;justify-self:start}
   .qr{flex-direction:column;align-items:start}
-  .guide{right:.5rem;width:calc(100% - 1rem);bottom:5.6rem}
+  .guide{right:.5rem;width:calc(100% - 1rem);bottom:9.2rem}
   .guide-stage{grid-template-columns:78px 1fr}
   .guide-art{width:78px}
-  .guide-dock{width:60px;height:60px}
+  .guide-dock{width:60px;height:60px;right:.7rem;bottom:5.4rem}
   .vw-hint{display:none}
   .cta-row .btn{width:100%}
   .cover-figure .caption-box{left:0}
   .bt{width:84px}
-  .lang-switch button{min-width:40px;padding:0 .4rem}
-  .belt-tools{gap:.3rem;left:72px}
-  .plan-track{height:96px}
-  .pt-node{font-size:.6rem;letter-spacing:.06em}
-  .pt-cycle{width:78px}
-  .veh{width:112px;left:calc(var(--rp,0) * (100% - 112px))}
-  .road.is-rev .veh{left:auto;right:calc(var(--rp,0) * (100% - 112px))}
-  .motion-time{display:none}
-  .cls canvas{min-height:200px}
+  .sec-head h2{max-width:none}
 }
 @media (hover:none){
-  [data-tilt],.fx-card{transform:none!important}
+  [data-tilt]{transform:none!important}
 }
 .hki-grid,.hki,.panel,.pubs,.creds,.awards{min-width:0}
 .hki-card>*,.prog>*,.cv>*,.award>*{min-width:0}
 .hki-body h3,.pub h3,.award h3,.prog h4{overflow-wrap:anywhere}
+@media (max-width:1100px){.hki-grid,.cvs{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){
   .hki-card{grid-template-columns:minmax(0,1fr)}
   .hki-th{max-width:150px}
   .hki-body dl div{flex-wrap:wrap;gap:0 .6rem}
   .hki-body dt{min-width:0}
-}
-@media print{
-  .belt,.emblem,.alt,.atmos,.flight,.road,.guide-dock,.guide{display:none!important}
-  [data-rv]{opacity:1!important;translate:none!important;rotate:none!important}
 }

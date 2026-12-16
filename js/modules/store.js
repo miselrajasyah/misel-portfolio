@@ -1,8 +1,8 @@
 import { missions as m0 } from '../data/missions.js';
-import { awards as a0, copyrights as c0 } from '../data/archive.js';
+import { awards as a0, copyrights as c0, publications as p0 } from '../data/archive.js';
 import { gallery as g0, videos as v0 } from '../data/media.js';
 
-const remote = { missions: [], awards: [], copyrights: [], photos: [], videos: [] };
+const remote = { missions: [], awards: [], copyrights: [], photos: [], videos: [], publications: [] };
 
 const lo = (v) => (v && typeof v === 'object' ? v : { id: v || '', en: v || '', ja: v || '' });
 const lines = (v) => (Array.isArray(v) ? v : String(v || '').split(/\n|,/).map((s) => s.trim()).filter(Boolean));
@@ -40,8 +40,9 @@ const normCopyright = (d) => ({
   date: lo(d.date), type: lo(d.type), role: lo(d.role), img: d.img || ''
 });
 
+const normPub = (d) => ({ id: d.docId || d.id, remote: true, year: Number(d.year) || 0, date: lo(d.date), title: typeof d.title === 'object' ? (d.title.en || d.title.id || '') : (d.title || ''), venue: d.venue || '', authors: d.authors || '', url: d.url || '' });
 const normPhoto = (d) => ({ id: d.docId || d.id, remote: true, img: d.img, g: d.g || 'class', cap: lo(d.cap) });
-const normVideo = (d) => ({ id: d.docId || d.id, remote: true, url: d.url, title: lo(d.title), poster: d.poster || 'photo-portrait' });
+const normVideo = (d) => ({ id: d.docId || d.id, remote: true, url: d.url, title: lo(d.title), poster: d.poster || 'photo-portrait', film: false });
 
 const merge = (local, rem, norm, sorter) => {
   const hidden = new Set(rem.filter((d) => d.hidden).map((d) => d.docId || d.id));
@@ -56,6 +57,7 @@ export const store = {
   get missions() { return merge(m0, remote.missions, normMission, (a, b) => a.num - b.num); },
   get awards() { return merge(a0, remote.awards, normAward, (a, b) => b.year - a.year); },
   get copyrights() { return merge(c0, remote.copyrights, normCopyright); },
+  get publications() { return merge(p0, remote.publications, normPub, (a, b) => (b.year || 0) - (a.year || 0)); },
   get gallery() { return [...g0, ...remote.photos.filter((d) => !d.hidden).map(normPhoto)]; },
   get videos() { return [...v0, ...remote.videos.filter((d) => !d.hidden).map(normVideo)]; },
   remote

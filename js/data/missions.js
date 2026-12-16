@@ -117,37 +117,38 @@ export const missions = [
     num: 4,
     cats: ['ped', 'game'],
     title: L('Modul Gamifikasi PT VINIX7 AURUM', 'PT VINIX7 AURUM Gamified Module', 'PT VINIX7 AURUMのゲーミフィケーション教材'),
-    tag: L('Education Development Intern', 'Education Development Intern', '教育開発インターン'),
+    tag: L('Education Development Intern, MSIB Batch 3', 'Education Development Intern, MSIB Batch 3', '教育開発インターン(MSIBバッチ3)'),
     period: L('Agu sampai Des 2025', 'Aug to Dec 2025', '2025年8月〜12月'),
     k: L(
-      'Magang Education Development dan Online Learning di PT VINIX7 AURUM, Yogyakarta.',
-      'Internship in education development and online learning at PT VINIX7 AURUM, Yogyakarta.',
-      'ジョグジャカルタのPT VINIX7 AURUMでの、教育開発とオンライン学習のインターンです。'
+      'Magang bersertifikat Education Development dan Online Learning di PT VINIX SEVEN AURUM, Yogyakarta, sebagai peserta MSIB Batch 3 (Kampus Merdeka).',
+      'Certified internship in education development and online learning at PT VINIX SEVEN AURUM, Yogyakarta, as an MSIB Batch 3 (Kampus Merdeka) participant.',
+      'ジョグジャカルタのPT VINIX SEVEN AURUMでの、教育開発とオンライン学習の認定インターンです。MSIBバッチ3(Kampus Merdeka)の参加者として参加しました。'
     ),
     r: L(
-      'Intern yang bekerja bersama tim lintas fungsi perusahaan.',
-      'Intern working with cross-functional company teams.',
-      '社内の部門横断チームと協働するインターンでした。'
+      'Peserta magang pada Divisi Pengembangan Pendidikan dan Pembelajaran Daring, bekerja bersama tim lintas fungsi perusahaan.',
+      'Intern in the Education Development and Online Learning division, working with cross-functional company teams.',
+      '教育開発・オンライン学習部門のインターンとして、社内の部門横断チームと協働しました。'
     ),
     p: L(
-      'Total 900 jam untuk membangun modul pembelajaran dan menguji platform e-learning, termasuk review UI/UX materi matematika.',
-      'A total of 900 hours building a learning module and testing the e-learning platform, including UI/UX review of the maths material.',
-      '合計900時間をかけて学習モジュールを構築し、e-ラーニングプラットフォームをテストしました。数学教材のUI/UXレビューも含みます。'
+      'Total 900 jam membangun modul pembelajaran dan menguji platform e-learning, termasuk review UI/UX materi matematika. Di sela proyek, saya mengikuti enam pelatihan soft skill (skripsi, personal branding, kecerdasan emosional, dan bahasa Inggris untuk karier) serta kursus English for Business Professionals and AI selama 1 bulan.',
+      'A total of 900 hours building a learning module and testing the e-learning platform, including UI/UX review of the maths material. Alongside the project I joined six soft skill trainings (thesis writing, personal branding, emotional intelligence, English for careers) and a 1-month English for Business Professionals and AI course.',
+      '合計900時間をかけて学習モジュールを構築し、e-ラーニングプラットフォームをテストしました。数学教材のUI/UXレビューも含みます。プロジェクトと並行して、卒論、パーソナルブランディング、感情知性、キャリアのための英語など6つのソフトスキル研修と、1か月のEnglish for Business Professionals and AIコースも受講しました。'
     ),
     h: L(
-      '1 modul pembelajaran lengkap yang berisi 1 materi matematika tergamifikasi.',
-      '1 complete learning module containing 1 gamified mathematics material.',
-      'ゲーミフィケーションを取り入れた数学教材1点を含む、学習モジュール1式を完成させました。'
+      '1 modul pembelajaran lengkap berisi 1 materi matematika tergamifikasi, sertifikat magang (28 Des 2025), dan 7 sertifikat pelatihan.',
+      '1 complete learning module containing 1 gamified mathematics material, the internship certificate (28 Dec 2025) and 7 training certificates.',
+      'ゲーミフィケーションを取り入れた数学教材1点を含む学習モジュール1式、インターン修了証(2025年12月28日)、研修修了証7枚を得ました。'
     ),
     numbers: [
       { v: '900', l: L('jam', 'hours', '時間') },
       { v: '1', l: L('modul lengkap', 'complete module', '完成モジュール') },
-      { v: '1', l: L('materi tergamifikasi', 'gamified material', 'ゲーム化教材') },
+      { v: '7', l: L('sertifikat pelatihan', 'training certificates', '研修修了証') },
       { v: '5', l: L('bulan', 'months', 'か月') }
     ],
-    tech: ['E-learning', 'Gamification', 'UI/UX review', 'Platform testing'],
-    note: L('Sertifikat magang MSIB Batch 3 (28 Des 2025), 6 pelatihan soft skill (Sep sampai Okt 2025), pelatihan English for Business Professionals & AI, dan dokumentasi Independent Study. Materi modul perusahaan dibagikan hanya atas izin perusahaan.', 'MSIB Batch 3 internship certificate (28 Dec 2025), 6 soft skill trainings (Sep to Oct 2025), the English for Business Professionals & AI course, and Independent Study documentation. The module itself is company material, shared only with the company\'s permission.', 'MSIB第3期のインターン修了証(2025年12月28日)、ソフトスキル研修6件(2025年9〜10月)、English for Business Professionals & AI研修、Independent Studyの記録です。教材そのものは会社の資料のため、会社の許可がある場合のみ共有します。'),
-    images: ['vinix-magang-msib', 'vinix-english-ai', 'vinix-sf-1', 'vinix-sf-2', 'vinix-sf-3', 'vinix-sf-4', 'vinix-sf-5', 'vinix-sf-6', 'vinix-independent-study']
+    tech: ['E-learning', 'Gamification', 'UI/UX review', 'Platform testing', 'MSIB Batch 3'],
+    note: L('Berkas proyek bersifat milik perusahaan dan dibuka hanya atas izin perusahaan. Sertifikat dapat dilihat di bawah.', 'Project files belong to the company and are opened only with its permission. Certificates are shown below.', 'プロジェクト資料は会社の所有物で、会社の許可がある場合のみ公開します。修了証は下に掲載しています。'),
+    classified: true,
+    images: ['vinix-internship', 'vinix-independent-study', 'vinix-softskill-1', 'vinix-softskill-2', 'vinix-softskill-3', 'vinix-softskill-4', 'vinix-softskill-5', 'vinix-softskill-6', 'vinix-english-ai']
   },
   {
     id: 'm05',

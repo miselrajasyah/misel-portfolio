@@ -9,11 +9,13 @@
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Misel Rajasyah Hadi Putra | Educational Game &amp; EdTech Developer">
-  <meta property="og:description" content="Undergraduate Mathematics Education student, EdTech developer and game builder. 9 publications, 4 registered copyrights, 20 awards.">
+  <meta property="og:description" content="Undergraduate student in Mathematics Education, EdTech developer and game builder. 9 publications, 4 registered copyrights, 20 awards.">
   <meta property="og:image" content="assets/img/full/photo-portrait.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/svg/favicon.svg?v=3" type="image/svg+xml">
-  <link rel="shortcut icon" href="assets/svg/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="assets/svg/favicon-v2.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/svg/favicon-v2-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/svg/favicon-v2-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/svg/apple-touch-icon-v2.png">
   <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,8 +26,9 @@
   <link rel="stylesheet" href="css/comic.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/overlays.css">
+  <link rel="stylesheet" href="css/belt.css">
+  <link rel="stylesheet" href="css/fleet.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <link rel="stylesheet" href="css/mobile.css?v=1">
   <noscript><style>#intro{display:none}</style></noscript>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Misel Rajasyah Hadi Putra","jobTitle":"Educational Game and EdTech Developer","email":"mailto:miselrajasyah@gmail.com","url":"https://s.id/misel_portfolio","alumniOf":{"@type":"CollegeOrUniversity","name":"Universitas Negeri Surabaya"},"sameAs":["https://www.linkedin.com/in/misel-rajasyah-hadi-putra","https://www.instagram.com/rubik.cheng/"]}
@@ -37,82 +40,82 @@
   <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Intro">
     <div class="intro-fog f1" aria-hidden="true"></div>
     <div class="intro-fog f2" aria-hidden="true"></div>
-    <div class="intro-rain" aria-hidden="true"></div>
     <div class="intro-city" aria-hidden="true"></div>
     <div class="intro-beam" aria-hidden="true"></div>
     <div class="intro-disc" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><use href="#i-bat"/></svg>
+      <svg viewBox="0 0 120 60"><use href="#i-bat"/></svg>
     </div>
     <div class="intro-copy">
-      <p class="intro-l1" data-i18n="intro.l1">Sinyal diterima</p>
-      <p class="intro-l2" data-i18n="intro.l2">Membuka dossier</p>
-      <p class="intro-l3" data-i18n="intro.hint">Sentuh atau klik di mana saja untuk menyalakan musik tema</p>
+      <p class="intro-l1" data-i18n="intro.l1">Sinyal diterima di Gotham</p>
+      <p class="intro-l2" data-i18n="intro.l2">Membuka dossier WayneTech</p>
     </div>
     <button id="intro-skip" class="btn btn-ghost intro-skip" type="button" data-i18n="intro.skip">Lewati intro</button>
     <div class="intro-panel a" aria-hidden="true"></div>
     <div class="intro-panel b" aria-hidden="true"></div>
   </div>
 
-  <div id="flight" class="flight" aria-hidden="true">
-    <canvas id="flight-fx"></canvas>
-    <div class="flight-edge"></div>
-    <svg class="flight-wing" viewBox="0 0 400 160" focusable="false"><use href="#i-wing"/></svg>
-  </div>
+  <div class="fog" aria-hidden="true"><i class="fog-a"></i><i class="fog-b"></i><i class="fog-c"></i></div>
+  <canvas id="glide" class="glide" aria-hidden="true"></canvas>
 
-  <div class="atmos" aria-hidden="true">
-    <div class="fog f1"></div><div class="fog f2"></div><div class="fog f3"></div>
-    <canvas id="rain"></canvas>
-  </div>
-
-  <button id="logo" class="emblem" type="button" data-i18n-attr="aria-label:logo.label" aria-label="Kembali ke sampul" onclick="window.scrollTo({top:0})">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-crest"/></svg>
+  <button id="logo" class="crest" type="button" data-i18n-attr="aria-label:logo.label;title:logo.label" aria-label="Kembali ke sampul">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-crest"/></svg>
   </button>
 
-  <aside id="alt" class="alt" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-attr="aria-label:alt.label" aria-label="Progres gulir halaman">
-    <span class="alt-cap" data-i18n="alt.cap" aria-hidden="true">ALT</span>
-    <div class="alt-rail" aria-hidden="true"></div>
-    <div id="alt-ticks" aria-hidden="true"></div>
-    <div class="alt-mark" aria-hidden="true"><b id="alt-val">0000</b><i></i></div>
-  </aside>
+  <button id="belt-reveal" class="belt-reveal" type="button" aria-expanded="false" aria-controls="belt" data-i18n-attr="aria-label:belt.show;title:belt.show" aria-label="Buka menu" title="Buka menu">
+    <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+    <span data-i18n="belt.menu">Menu</span>
+  </button>
 
-  <nav id="belt" class="belt" data-i18n-attr="aria-label:belt.label" aria-label="Utility belt: navigasi">
-    <button id="belt-toggle" class="belt-core" type="button" aria-expanded="false" aria-controls="nav belt-tools" data-i18n-attr="aria-label:belt.toggle" aria-label="Buka utility belt">
-      <span class="plate" aria-hidden="true"></span>
-      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-bat"/></svg>
-    </button>
-    <ul id="nav" class="belt-ring">
-        <li><a href="#cover" data-sec="cover"><svg class="ico" aria-hidden="true"><use href="#i-n-cover"/></svg><span class="belt-l" data-i18n="nav.cover">Sampul</span></a></li>
-        <li><a href="#profile" data-sec="profile"><svg class="ico" aria-hidden="true"><use href="#i-n-profile"/></svg><span class="belt-l" data-i18n="nav.profile">Profil</span></a></li>
-        <li><a href="#skills" data-sec="skills"><svg class="ico" aria-hidden="true"><use href="#i-n-skills"/></svg><span class="belt-l" data-i18n="nav.skills">Kompetensi</span></a></li>
-        <li><a href="#missions" data-sec="missions"><svg class="ico" aria-hidden="true"><use href="#i-n-missions"/></svg><span class="belt-l" data-i18n="nav.missions">Misi</span></a></li>
-        <li><a href="#archive" data-sec="archive"><svg class="ico" aria-hidden="true"><use href="#i-n-archive"/></svg><span class="belt-l" data-i18n="nav.archive">Arsip</span></a></li>
-        <li><a href="#gallery" data-sec="gallery"><svg class="ico" aria-hidden="true"><use href="#i-n-gallery"/></svg><span class="belt-l" data-i18n="nav.gallery">Galeri</span></a></li>
-        <li><a href="#dossier" data-sec="dossier"><svg class="ico" aria-hidden="true"><use href="#i-n-dossier"/></svg><span class="belt-l" data-i18n="nav.dossier">Dossier</span></a></li>
-        <li><a href="#contact" data-sec="contact"><svg class="ico" aria-hidden="true"><use href="#i-n-contact"/></svg><span class="belt-l" data-i18n="nav.contact">Kontak</span></a></li>
-    </ul>
-    <div id="belt-tools" class="belt-tools">
+  <aside id="belt" class="belt is-hidden" data-i18n-attr="aria-label:belt.label" aria-label="Utility belt">
+    <div class="belt-head">
+      <button id="belt-toggle" class="belt-buckle" type="button" aria-expanded="false" aria-controls="nav" data-i18n-attr="aria-label:belt.toggle;title:belt.toggle" aria-label="Buka utility belt">
+        <svg class="ico" aria-hidden="true"><use href="#i-buckle"/></svg>
+      </button>
+      <button id="belt-hide" class="belt-hide" type="button" data-i18n-attr="aria-label:belt.hide;title:belt.hide" aria-label="Sembunyikan menu" title="Sembunyikan menu">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <nav id="nav" class="nav" data-i18n-attr="aria-label:nav.label" aria-label="Navigasi utama">
+      <ul>
+        <li style="--i:0;--x:0px"><a class="belt-item" href="#cover"><svg class="ico" aria-hidden="true"><use href="#i-t-cover"/></svg><span data-i18n="nav.cover">Sampul</span></a></li>
+        <li style="--i:1;--x:8px"><a class="belt-item" href="#profile"><svg class="ico" aria-hidden="true"><use href="#i-t-profile"/></svg><span data-i18n="nav.profile">Profil</span></a></li>
+        <li style="--i:2;--x:14px"><a class="belt-item" href="#skills"><svg class="ico" aria-hidden="true"><use href="#i-t-skills"/></svg><span data-i18n="nav.skills">Kompetensi</span></a></li>
+        <li style="--i:3;--x:17px"><a class="belt-item" href="#missions"><svg class="ico" aria-hidden="true"><use href="#i-t-missions"/></svg><span data-i18n="nav.missions">Misi</span></a></li>
+        <li style="--i:4;--x:17px"><a class="belt-item" href="#archive"><svg class="ico" aria-hidden="true"><use href="#i-t-archive"/></svg><span data-i18n="nav.archive">Arsip</span></a></li>
+        <li style="--i:5;--x:14px"><a class="belt-item" href="#gallery"><svg class="ico" aria-hidden="true"><use href="#i-t-gallery"/></svg><span data-i18n="nav.gallery">Galeri</span></a></li>
+        <li style="--i:6;--x:8px"><a class="belt-item" href="#dossier"><svg class="ico" aria-hidden="true"><use href="#i-t-dossier"/></svg><span data-i18n="nav.dossier">Dossier</span></a></li>
+        <li style="--i:7;--x:0px"><a class="belt-item" href="#contact"><svg class="ico" aria-hidden="true"><use href="#i-t-contact"/></svg><span data-i18n="nav.contact">Kontak</span></a></li>
+      </ul>
+    </nav>
+    <div class="belt-tools">
       <div id="lang-switch" class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Pilih bahasa">
         <button type="button" data-lang="id" lang="id" aria-pressed="false">ID</button>
         <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
         <button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
       </div>
-      <button id="music-btn" class="icon-btn" type="button" aria-pressed="true" data-i18n-attr="title:music.toggle;aria-label:music.toggle" title="Musik tema" aria-label="Musik tema">
-        <svg class="ico on" aria-hidden="true"><use href="#i-music"/></svg>
-        <svg class="ico off" aria-hidden="true"><use href="#i-music-off"/></svg>
-        <span class="sr-only sr-text"></span>
-      </button>
-      <button id="sound-btn" class="icon-btn" type="button" aria-pressed="true" data-i18n-attr="title:sound.toggle;aria-label:sound.toggle" title="Efek suara" aria-label="Efek suara">
-        <svg class="ico on" aria-hidden="true"><use href="#i-sound"/></svg>
-        <svg class="ico off" aria-hidden="true"><use href="#i-mute"/></svg>
-        <span class="sr-only sr-text"></span>
-      </button>
+      <div class="belt-audio">
+        <button id="music-btn" class="icon-btn" type="button" aria-pressed="false" data-i18n-attr="title:music.toggle;aria-label:music.toggle" title="Putar atau jeda musik tema" aria-label="Putar atau jeda musik tema">
+          <svg class="ico on" aria-hidden="true"><use href="#i-music"/></svg>
+          <svg class="ico off" aria-hidden="true"><use href="#i-music-off"/></svg>
+          <span class="sr-only sr-text"></span>
+        </button>
+        <button id="sound-btn" class="icon-btn" type="button" aria-pressed="true" data-i18n-attr="title:sound.toggle;aria-label:sound.toggle" title="Nyalakan atau matikan efek suara" aria-label="Nyalakan atau matikan efek suara">
+          <svg class="ico on" aria-hidden="true"><use href="#i-sound"/></svg>
+          <svg class="ico off" aria-hidden="true"><use href="#i-mute"/></svg>
+          <span class="sr-only sr-text"></span>
+        </button>
+      </div>
     </div>
-    <p id="belt-now" class="belt-now" aria-hidden="true"><b>01</b><span>Sampul</span></p>
-  </nav>
+  </aside>
+
+  <div id="altimeter" class="altimeter" aria-hidden="true">
+    <div class="alt-track"><span class="alt-fill"></span><span class="alt-mark"><b class="alt-val">0000</b><em class="alt-sec"></em></span></div>
+  </div>
+
 
   <main id="main">
     <section id="cover" class="cover" aria-labelledby="hero-title">
-      <div class="cover-sky" aria-hidden="true"><div class="cover-beam"></div><svg class="cover-emblem" viewBox="0 0 100 100"><use href="#i-bat"/></svg><div class="cover-skyline"></div></div>
+      <div class="cover-sky" aria-hidden="true"><div class="cover-beam"></div><svg class="cover-bat" viewBox="0 0 120 60"><use href="#i-bat"/></svg><div class="fleet-bat" data-fleet="bat"><svg viewBox="0 0 160 60"><use href="#i-thebat"/></svg></div></div>
       <div class="wrap cover-grid">
         <div class="cover-copy">
           <p class="sticker" data-i18n="hero.tag">Dossier karier 2026</p>
@@ -124,8 +127,8 @@
           <p class="hero-role" data-i18n="hero.role">Pengembang Game Edukasi &amp; EdTech</p>
           <p class="hero-sub" data-i18n="hero.sub">Melamar MSc Computer Science di Universitas Indonesia, NUS, dan universitas luar negeri</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#missions" data-i18n="hero.cta1">Jelajahi 8 Misi Karya (KPPH)</a>
-            <a class="btn btn-silver" href="#archive" data-i18n="hero.cta2">Arsip 20 Penghargaan &amp; 4 HKI</a>
+            <a class="btn btn-signal" href="#missions" data-i18n="hero.cta1">Jelajahi 8 Misi Karya (KPPH)</a>
+            <a class="btn btn-steel" href="#archive" data-i18n="hero.cta2">Arsip 20 Penghargaan &amp; 4 HKI</a>
             <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta3">Hubungi / Kolaborasi</a>
           </div>
           <button id="hero-video" class="vid-link" type="button">
@@ -138,7 +141,7 @@
             <img src="assets/img/full/photo-portrait.webp" width="1000" height="1248" alt="" data-i18n-attr="alt:hero.photo" fetchpriority="high">
             <span class="tilt-glare" aria-hidden="true"></span>
           </div>
-          <figcaption class="caption-box"><span data-i18n="hero.cap">UNESA, Pendidikan Matematika</span></figcaption>
+          <figcaption class="caption-box"><span data-i18n="hero.cap">UNESA, S1 Pendidikan Matematika</span></figcaption>
         </figure>
       </div>
       <ul id="stats" class="wrap stats"></ul>
@@ -247,7 +250,7 @@
             <div class="field"><label for="cf-name" data-i18n="contact.name">Nama</label><input id="cf-name" name="name" type="text" autocomplete="name" aria-describedby="cf-name-err" required><p id="cf-name-err" class="field-err"></p></div>
             <div class="field"><label for="cf-email" data-i18n="contact.email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" aria-describedby="cf-email-err" required><p id="cf-email-err" class="field-err"></p></div>
             <div class="field"><label for="cf-msg" data-i18n="contact.msg">Pesan</label><textarea id="cf-msg" name="message" rows="6" aria-describedby="cf-msg-err" required></textarea><p id="cf-msg-err" class="field-err"></p></div>
-            <button class="btn btn-primary" type="submit" data-i18n="contact.send">Kirim pesan</button>
+            <button class="btn btn-signal" type="submit" data-i18n="contact.send">Kirim pesan</button>
             <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -266,19 +269,26 @@
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="i-bat" viewBox="0 0 100 100"><path fill="currentColor" d="M50 24 L54 11 L58 26 L63 31 L88 21 L99 41 L88 44 L95 63 L82 56 L80 77 L68 60 L60 68 L50 62 L40 68 L32 60 L20 77 L18 56 L5 63 L12 44 L1 41 L12 21 L37 31 L42 26 L46 11Z"/></symbol>
-      <symbol id="i-crest" viewBox="0 0 100 100"><path fill="#0d131d" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M50 3 L92 26 V74 L50 97 L8 74 V26Z"/><path fill="none" stroke="currentColor" stroke-width=".9" opacity=".55" d="M50 9 L87 29 V71 L50 91 L13 71 V29Z"/><g transform="translate(50 50) scale(.66) translate(-50 -46)"><path fill="currentColor" d="M50 24 L54 11 L58 26 L63 31 L88 21 L99 41 L88 44 L95 63 L82 56 L80 77 L68 60 L60 68 L50 62 L40 68 L32 60 L20 77 L18 56 L5 63 L12 44 L1 41 L12 21 L37 31 L42 26 L46 11Z"/></g></symbol>
-      <symbol id="i-wing" viewBox="0 0 400 160"><path fill="currentColor" d="M200 50 L208 34 L214 54 L222 62 L262 44 L330 18 L398 6 L374 52 L398 70 L350 84 L376 128 L318 96 L322 150 L272 104 L236 118 L200 104 L164 118 L128 104 L78 150 L82 96 L24 128 L50 84 L2 70 L26 52 L2 6 L70 18 L138 44 L178 62 L186 54 L192 34Z"/></symbol>
-      <symbol id="i-n-cover" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><circle cx="12" cy="12" r="5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></g><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
-      <symbol id="i-n-profile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><circle cx="9.5" cy="10.5" r="2.3"/><path d="M5.8 17c.6-2.2 2-3.2 3.7-3.2s3.1 1 3.7 3.2M14.5 9.5h4M14.5 13h4"/></g></symbol>
-      <symbol id="i-n-skills" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2.5l8 4.5v10l-8 4.5-8-4.5V7z"/><circle cx="12" cy="12" r="3"/><path d="M12 2.5v6.5M12 15v6.5M4 7l5.5 3.2M14.5 13.8 20 17"/></g></symbol>
-      <symbol id="i-n-missions" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2.5 20 6v6c0 4.6-3.2 8-8 9.5C7.2 20 4 16.6 4 12V6z"/><path d="m8.5 12 2.4 2.4 4.6-5"/></g></symbol>
-      <symbol id="i-n-archive" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 6h17v4h-17zM5 10v9.5h14V10M9.5 14h5"/></g></symbol>
-      <symbol id="i-n-gallery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3 8.2 10M20 8l-7.6.5M19.8 16 15 10M12 21l3.8-7M4 16l7.6-.5M4.2 8 9 14"/></g></symbol>
-      <symbol id="i-n-dossier" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 6.5C9.5 4.6 6.5 4.4 3.5 5v13c3-.6 6-.4 8.5 1.5 2.5-1.9 5.5-2.1 8.5-1.5V5c-3-.6-6-.4-8.5 1.5zM12 6.5v13"/></g></symbol>
-      <symbol id="i-n-contact" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13" r="2"/><path d="M7.8 8.8a6 6 0 0 0 0 8.4M16.2 8.8a6 6 0 0 1 0 8.4M4.8 5.8a10 10 0 0 0 0 14.4M19.2 5.8a10 10 0 0 1 0 14.4M12 15v6"/></g></symbol>
-      <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="square"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></g></symbol>
-      <symbol id="i-music-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="square"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/><path d="M3 3l18 18"/></g></symbol>
+      <symbol id="i-bat" viewBox="0 0 120 60"><path fill="currentColor" d="M60 4l6 11 6-2 2 9c8-8 22-10 44-2-6 2-10 7-12 15-4-4-10-4-14 0-2-4-8-6-14-2-4 4-8 12-12 22l-6-10-6 10c-4-10-8-18-12-22-6-4-12-2-14 2-4-4-10-4-14 0-2-8-6-13-12-15 22-8 36-6 44 2l2-9 6 2z"/></symbol>
+      <symbol id="i-crest" viewBox="0 0 64 64"><path fill="#0d131d" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" d="M32 3l25 8 4 4-4 22-12 16-13 9-13-9-12-16-4-22 4-4z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M32 9l19 6 3 17-9 12-13 7-13-7-9-12 3-17z" opacity=".55"/><use href="#i-bat" x="11" y="19" width="42" height="21" fill="currentColor" style="color:currentColor"/></symbol>
+      <symbol id="i-buckle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" d="M12 2l8 4v8l-8 8-8-8V6z"/><path fill="currentColor" d="M12 8l1.4 2.4 2.6-.4-1 2.4 2 1.6-2.8.4L12 17l-1.2-2.6-2.8-.4 2-1.6-1-2.4 2.6.4z" opacity=".9"/></symbol>
+      <symbol id="i-t-cover" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+      <symbol id="i-t-profile" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h18v12H3zM7 10h4M7 14h6M16 10h2v4h-2z"/></symbol>
+      <symbol id="i-t-skills" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><circle cx="12" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-t-missions" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></symbol>
+      <symbol id="i-t-archive" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h7l2 3h9v10H3zM3 9h18"/></symbol>
+      <symbol id="i-t-gallery" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-t-dossier" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 4h7v16H4zM13 4h7v16h-7zM6 8h3M6 11h3M15 8h3M15 11h3"/></symbol>
+      <symbol id="i-t-contact" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M12 20v-9M8 8a6 6 0 0 1 8 0M5 5a10 10 0 0 1 14 0"/><circle cx="12" cy="11" r="1.6" fill="currentColor"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path fill="currentColor" d="M9 4l11-2v13a3 3 0 1 1-2-2.8V6.6L11 8v10a3 3 0 1 1-2-2.8z"/></symbol>
+      <symbol id="i-music-off" viewBox="0 0 24 24"><path fill="currentColor" d="M9 4l11-2v13a3 3 0 1 1-2-2.8V6.6L11 8v10a3 3 0 1 1-2-2.8z" opacity=".45"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" d="M3 3l18 18"/></symbol>
+      <symbol id="i-cc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M10 10a2.5 2.5 0 1 0 0 4M17 10a2.5 2.5 0 1 0 0 4"/></symbol>
+      <symbol id="i-voice" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M4 4v6h6M5.5 14A8 8 0 1 0 7 7L4 10"/></symbol>
+      <symbol id="i-thebat" viewBox="0 0 160 60"><path fill="currentColor" d="M158 31l-34-5-22-17-9 12-34-4L6 4l15 22-12 5 12 5L6 56l33-13 34-4 9 12 22-17z"/><path fill="#05070a" d="M110 28h22l8 3-8 3h-22z" opacity=".75"/><circle cx="14" cy="31" r="4" fill="#8ecae6"/><path fill="#8ecae6" d="M60 22h26l-4 3H62zM60 40h26l-4-3H62z" opacity=".8"/></symbol>
+      <symbol id="i-tumbler" viewBox="0 0 130 46"><path fill="currentColor" d="M3 34l12-12 40-7 36 3 24 8 14 6v6l-10 4H3z"/><path fill="#05070a" d="M58 18l22 2 14 6H58z" opacity=".85"/><circle cx="28" cy="35" r="10" fill="#05070a" stroke="currentColor" stroke-width="3"/><circle cx="52" cy="35" r="10" fill="#05070a" stroke="currentColor" stroke-width="3"/><circle cx="104" cy="37" r="7" fill="#05070a" stroke="currentColor" stroke-width="3"/><circle cx="120" cy="37" r="5" fill="#05070a" stroke="currentColor" stroke-width="3"/><path fill="#8ecae6" d="M116 29l12 3-12 1z"/></symbol>
+      <symbol id="i-batpod" viewBox="0 0 110 54"><circle cx="24" cy="36" r="16" fill="#05070a" stroke="currentColor" stroke-width="4"/><circle cx="88" cy="36" r="16" fill="#05070a" stroke="currentColor" stroke-width="4"/><path fill="currentColor" d="M20 30l18-10 24-4 22 6-14 6-34 6z"/><path fill="currentColor" d="M44 18l10-10 8 2-4 8z"/><circle cx="24" cy="36" r="4" fill="#8ecae6"/><circle cx="88" cy="36" r="4" fill="#8ecae6"/></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
       <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M14 4h6v6m0-6-9 9M18 14v6H4V6h6"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" d="M12 5v14M5 12h14"/></symbol>
@@ -287,7 +297,7 @@
       <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M5 5l14 14M19 5 5 19"/></symbol>
       <symbol id="i-chev-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M15 4 7 12l8 8"/></symbol>
       <symbol id="i-chev-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M9 4l8 8-8 8"/></symbol>
-      <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4l14 8-14 8z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4l14 8-14 8z"/></symbol>
       <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
       <symbol id="i-expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
       <symbol id="i-upload" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></symbol>

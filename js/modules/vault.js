@@ -22,7 +22,8 @@ const schemas = {
   awards: [['level', 'select', ['univ', 'school']], ['year', 'number'], ['name', 'l'], ['org', 'text'], ['date', 'l'], ['result', 'l'], ['certs', 'images']],
   copyrights: [['title', 'l'], ['sub', 'l'], ['reg', 'text'], ['app', 'text'], ['date', 'l'], ['type', 'l'], ['role', 'l'], ['img', 'image']],
   photos: [['img', 'image'], ['g', 'select', ['class', 'campus', 'cube', 'global', 'me']], ['cap', 'l']],
-  videos: [['url', 'text', 'https://www.instagram.com/reel/...'], ['title', 'l']]
+  videos: [['url', 'text', 'https://www.instagram.com/reel/...'], ['title', 'l']],
+  publications: [['year', 'number'], ['date', 'l'], ['title', 'text'], ['venue', 'text'], ['authors', 'text'], ['url', 'text', 'https://...']]
 };
 
 const labelFor = (name) => name;
@@ -106,7 +107,7 @@ const renderEditor = (body, col, doc) => {
     h('div', { class: 'vf' }, h('label', { for: 'vf-docid', text: 'docId' }), idInput),
     fields.map((f) => f.node),
     h('div', { class: 'vault-acts' },
-      h('button', { class: 'btn btn-primary', type: 'submit', text: t('vault.save') }),
+      h('button', { class: 'btn btn-signal', type: 'submit', text: t('vault.save') }),
       doc ? h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => renderBody(), text: t('vault.cancel') }) : null),
     status);
   body.append(form);
@@ -126,14 +127,14 @@ function renderBody() {
     } },
       h('div', { class: 'vf' }, h('label', { for: 'vl-email', text: t('vault.email') }), h('input', { id: 'vl-email', type: 'email', autocomplete: 'username', required: true })),
       h('div', { class: 'vf' }, h('label', { for: 'vl-pass', text: t('vault.pass') }), h('input', { id: 'vl-pass', type: 'password', autocomplete: 'current-password', required: true })),
-      h('button', { class: 'btn btn-primary', type: 'submit', text: t('vault.login') }), msg));
+      h('button', { class: 'btn btn-signal', type: 'submit', text: t('vault.login') }), msg));
     return;
   }
   if (user.denied) {
     body.append(h('p', { class: 'vault-msg', text: t('vault.denied') }), h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => signOutAdmin(), text: t('vault.logout') }));
     return;
   }
-  const cols = ['missions', 'awards', 'copyrights', 'photos', 'videos'];
+  const cols = ['missions', 'awards', 'copyrights', 'photos', 'videos', 'publications'];
   body.append(
     h('div', { class: 'vault-who' }, h('span', { text: `${t('vault.signedAs')} ${user.email}` }), h('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: () => signOutAdmin(), text: t('vault.logout') })),
     h('p', { class: 'note', text: t('vault.hint') }),

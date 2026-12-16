@@ -1,4 +1,3 @@
-import { profileVideo } from '../config.js';
 const L = (id, en, ja) => ({ id, en, ja });
 
 export const gallery = [
@@ -44,11 +43,9 @@ export const gallery = [
 export const videos = [
   {
     id: 'profile',
-    local: profileVideo || '',
-    motion: true,
+    film: true,
     url: '',
-    title: L('Video profil Misel', 'Misel profile video', 'Miselのプロフィール動画'),
-    poster: 'photo-portrait'
+    title: L('Film animasi profil Misel: The Dark Knight of EdTech', 'Misel animated profile film: The Dark Knight of EdTech', 'Miselのプロフィールアニメーション:The Dark Knight of EdTech')
   }
 ];
 

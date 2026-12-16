@@ -5,8 +5,8 @@ service cloud.firestore {
       return request.auth != null && request.auth.token.email == 'miselrajasyah@gmail.com' && request.auth.token.email_verified == true;
     }
     match /{col}/{doc} {
-      allow read: if col in ['missions', 'awards', 'copyrights', 'photos', 'videos'];
-      allow write: if isAdmin() && col in ['missions', 'awards', 'copyrights', 'photos', 'videos'];
+      allow read: if col in ['missions', 'awards', 'copyrights', 'photos', 'videos', 'publications'];
+      allow write: if isAdmin() && col in ['missions', 'awards', 'copyrights', 'photos', 'videos', 'publications'];
     }
     match /messages/{doc} {
       allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'message', 'lang', 'createdAt'])

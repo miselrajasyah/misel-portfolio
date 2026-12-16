@@ -1,25 +1,30 @@
 import { initLang, setLang, getLang, t } from './i18n/i18n.js';
 import { $, $$ } from './modules/util.js';
-import { renderAll, closeMission, missionOpen } from './modules/render.js';
-import { initBelt, initObservers, initTilt, initRain, recount } from './modules/fx.js';
-import { initScrolly, refresh, setAltLabels, onDepth } from './modules/scrolly.js';
-import { mountRoads, mountSky } from './modules/fleet.js';
+import { renderAll, closeMission, missionOpen, videoViewerItems } from './modules/render.js';
+import { initNav, initObservers, initTilt, recount, initFx } from './modules/fx.js';
 import { initGuide } from './modules/guide.js';
 import { initContact } from './modules/contact.js';
 import { runIntro } from './modules/intro.js';
 import { openVault } from './modules/vault.js';
-import { sfx, setIntensity } from './modules/sound.js';
+import { isMuted, setMuted, onMuteChange, isMusicOn, setMusic, onMusicChange, sfx } from './modules/sound.js';
 import { subscribeAll, cmsConfigured } from './modules/cms.js';
 import * as viewer from './modules/viewer.js';
-import { store } from './modules/store.js';
-import { initMobileNav } from './modules/mnav.js';
 
 const syncLangButtons = () => {
   $$('#lang-switch button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === getLang() ? 'true' : 'false'));
 };
 
-const SECS = ['cover', 'profile', 'skills', 'missions', 'archive', 'gallery', 'dossier', 'contact'];
-const syncAlt = () => setAltLabels(Object.fromEntries(SECS.map((k) => [k, t(`nav.${k}`)])));
+const syncAudio = () => {
+  const sfxBtn = $('#sound-btn');
+  sfxBtn.setAttribute('aria-pressed', isMuted() ? 'false' : 'true');
+  sfxBtn.querySelector('.sr-text').textContent = isMuted() ? t('sound.off') : t('sound.on');
+  sfxBtn.classList.toggle('is-off', isMuted());
+  const mBtn = $('#music-btn');
+  const on = isMusicOn();
+  mBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  mBtn.querySelector('.sr-text').textContent = on ? t('music.on') : t('music.off');
+  mBtn.classList.toggle('is-off', !on);
+};
 
 const bindLang = () => {
   $$('#lang-switch button').forEach((b) => b.addEventListener('click', () => {
@@ -31,8 +36,7 @@ const bindLang = () => {
     renderAll();
     recount();
     syncLangButtons();
-    syncAlt();
-    requestAnimationFrame(refresh);
+    syncAudio();
   });
   document.addEventListener('datachange', () => renderAll());
 };
@@ -41,10 +45,9 @@ const bindVault = () => {
   const check = () => { if (location.hash === '#vault') { history.replaceState(null, '', location.pathname + location.search); openVault(); } };
   window.addEventListener('hashchange', check);
   check();
-  const logo = $('#logo');
   let n = 0;
   let timer = null;
-  logo.addEventListener('click', () => {
+  $('#logo').addEventListener('click', () => {
     n += 1;
     clearTimeout(timer);
     timer = setTimeout(() => { n = 0; }, 2500);
@@ -64,31 +67,28 @@ const boot = async () => {
   renderAll();
   syncLangButtons();
   bindLang();
-  mountRoads();
-  mountSky($('#cover'), 1);
-  mountSky($('#archive'), 2);
-  initRain();
-  initBelt();
-  initScrolly();
-  onDepth(setIntensity);
-  syncAlt();
-  requestAnimationFrame(refresh);
+  initNav();
   initObservers();
   initTilt();
+  initFx();
   initGuide();
-  initMobileNav();
   initContact();
   bindVault();
 
+  $('#sound-btn').addEventListener('click', () => setMuted(!isMuted()));
+  $('#music-btn').addEventListener('click', () => { sfx.click(); setMusic(!isMusicOn()); });
+  onMuteChange(syncAudio);
+  onMusicChange(syncAudio);
+  syncAudio();
+
   $('#hero-video').addEventListener('click', (e) => {
     sfx.click();
-    viewer.open(store.videos.map((v) => ({ type: 'video', url: v.url, local: v.local, motion: v.motion, caption: v.title })), 0, e.currentTarget);
+    viewer.open(videoViewerItems(), 0, e.currentTarget);
   });
 
   $('#year').textContent = String(new Date().getFullYear());
   $('#to-top').addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
-
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && missionOpen()) closeMission(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && missionOpen() && !viewer.isOpen()) closeMission(); });
 
   await runIntro();
   if (cmsConfigured()) {

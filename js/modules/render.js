@@ -1,14 +1,12 @@
-import { h, $, $$, svgIcon, imgInfo, trapFocus, lockScroll, reducedMotion, embedFor } from './util.js';
+import { h, $, $$, svgIcon, imgInfo, trapFocus, lockScroll, reducedMotion, embedFor, joinMeta } from './util.js';
+import { glide } from './fx.js';
+import { createFilm } from './film.js';
 import { t, L, getLang } from '../i18n/i18n.js';
 import { sfx } from './sound.js';
-import { mountProfilePlayer } from './player.js';
-import { createClassified, hasMedia } from './hud.js';
-import { flight } from './fx.js';
-import { renderPlanTrack, mountSky } from './fleet.js';
 import * as viewer from './viewer.js';
 import { store } from './store.js';
 import { site, pillars, assessment, toolkit, readiness } from '../data/site.js';
-import { languages, programmes, publications, techCredentials } from '../data/archive.js';
+import { languages, programmes, techCredentials } from '../data/archive.js';
 import { cvSets, dossierPages } from '../data/media.js';
 
 const ui = {
@@ -22,6 +20,8 @@ const ui = {
 };
 
 const num = (n) => String(n).padStart(2, '0');
+const fill = (box, ...kids) => box.replaceChildren(...kids.flat(Infinity).filter((x) => x != null && x !== false && x !== 'null' && x !== 'undefined'));
+const clean = (arr) => (Array.isArray(arr) ? arr : []).filter((x) => x && x !== 'null' && x !== 'undefined');
 
 const imgItems = (names, caption) => names.map((n) => {
   const i = imgInfo(n);
@@ -55,7 +55,7 @@ export const renderStory = () => {
     h('p', { class: 'story-k', text: t(`story.${k}`) }),
     h('h4', { text: t(`story.${k[0]}.t`) }),
     h('ul', {}, [1, 2, 3].map((i) => h('li', { text: t(`story.${k[0]}.${i}`) }))));
-  box.replaceChildren(col('from', 'sp-1'), col('to', 'sp-2'), col('next', 'sp-3'));
+  fill(box, col('from', 'sp-1'), col('to', 'sp-2'), col('next', 'sp-3'));
 };
 
 export const renderTargets = () => {
@@ -65,7 +65,7 @@ export const renderTargets = () => {
     h('p', { class: 'target-k', text: t(`target.${kind}`) }),
     h('h4', { text: t(`target.${key}.n`) }),
     h('ul', {}, [1, 2, 3].map((i) => h('li', { text: t(`target.${key}.${i}`) }))));
-  box.replaceChildren(card('main', 'ui', 't-main'), card('reach', 'nus', 't-reach'), card('also', 'abroad', 't-also'));
+  fill(box, card('main', 'ui', 't-main'), card('reach', 'nus', 't-reach'), card('also', 'abroad', 't-also'));
 };
 
 export const renderReadiness = () => {
@@ -92,7 +92,7 @@ export const renderReadiness = () => {
   const svg = `<svg class="ready-lines" viewBox="-100 -100 200 200" aria-hidden="true"><polygon points="${readiness.map((_, i) => { const a = (i * 60 - 90) * Math.PI / 180; return `${(Math.cos(a) * 78).toFixed(1)},${(Math.sin(a) * 78).toFixed(1)}`; }).join(' ')}"/><polygon points="${readiness.map((_, i) => { const a = (i * 60 - 90) * Math.PI / 180; return `${(Math.cos(a) * 40).toFixed(1)},${(Math.sin(a) * 40).toFixed(1)}`; }).join(' ')}"/>${readiness.map((_, i) => { const a = (i * 60 - 90) * Math.PI / 180; return `<line x1="0" y1="0" x2="${(Math.cos(a) * 78).toFixed(1)}" y2="${(Math.sin(a) * 78).toFixed(1)}"/>`; }).join('')}</svg>`;
   const wrap = h('div', { class: 'ready-stage', html: svg });
   wrap.append(ring);
-  box.replaceChildren(wrap,
+  fill(box, wrap,
     h('div', { class: 'ready-detail', id: 'ready-detail', role: 'tabpanel', 'aria-labelledby': `rd-${ui.ready}`, 'aria-live': 'polite' },
       h('p', { class: 'ready-hint', text: t('ready.hint') }),
       h('h4', { text: t(`ready.${ui.ready}`) }),
@@ -108,6 +108,12 @@ export const renderPlan = () => {
     h('p', { class: 'plan-k', text: t(`plan.${k}`) }),
     h('h4', { text: t(`plan.${k}.h`) }),
     h('ul', {}, Array.from({ length: n }, (_, j) => h('li', { text: t(`plan.${k}.${j + 1}`) }))))));
+  if (!$('.plan-track')) {
+    box.after(h('div', { class: 'plan-track', 'aria-hidden': 'true', 'data-label': t('plan.track') },
+      h('span', { class: 'pt-line' }), h('span', { class: 'pt-fill' }),
+      [0, 1, 2, 3].map((i) => h('span', { class: 'pt-node', style: { left: `${(i * 100) / 3}%` } })),
+      h('span', { class: 'batpod' }, svgIcon('i-batpod', 'pod-svg'))));
+  }
 };
 
 export const renderSkills = () => {
@@ -130,8 +136,6 @@ export const renderSkills = () => {
   if (tBox) tBox.replaceChildren(...toolkit.map((x, i) => h('li', { class: 'tool', style: { '--i': i }, tabindex: '0' }, x)));
 };
 
-const clean = (v) => { const s = v == null ? '' : String(v).trim(); return s && !/^(null|undefined)$/i.test(s) ? s : ''; };
-const cleanImgs = (a) => (Array.isArray(a) ? a : []).filter((n) => clean(n));
 const spans = ['w7 r2', 'w5 r1', 'w5 r1', 'w4 r2', 'w4 r1', 'w4 r1', 'w8 r1', 'w4 r1', 'w6 r1'];
 const catLabel = (c) => t(`missions.${c}`);
 
@@ -151,20 +155,18 @@ export const renderMissionGrid = (animate = false) => {
   const list = store.missions.filter((m) => ui.filter === 'all' || m.cats.includes(ui.filter));
   if (!list.length) { grid.replaceChildren(h('p', { class: 'empty', text: t('missions.empty') })); return; }
   grid.replaceChildren(...list.map((m, i) => {
-    const imgs = cleanImgs(m.images);
-    const first = imgs[0];
+    const first = clean(m.images)[0];
     const info = first ? imgInfo(first) : null;
-    const sealed = !hasMedia(m);
     const tile = h('button', {
-      class: `tile ${spans[i % spans.length].split(' ').map((s) => `tile-${s}`).join(' ')}${m.bonus ? ' is-bonus' : ''}${sealed ? ' is-sealed' : ''}`, type: 'button',
+      class: `tile ${spans[i % spans.length].split(' ').map((s) => `tile-${s}`).join(' ')}${m.bonus ? ' is-bonus' : ''}`, type: 'button',
       'data-tilt': '', 'data-speed': '',
       onclick: () => openMission(m.id)
     },
       h('span', { class: 'tile-in' },
-        info ? [h('img', { class: 'tile-bg', src: info.thumb, alt: '', loading: 'lazy', decoding: 'async' }), h('img', { class: 'tile-fg', src: info.thumb, alt: '', loading: 'lazy', decoding: 'async' })]
-          : [h('span', { class: 'tile-bg tile-bg--none', 'aria-hidden': 'true' }), sealed ? svgIcon('i-crest', 'tile-lock') : null],
+        info ? h('img', { class: 'tile-bg', src: info.thumb, alt: '', loading: 'lazy', decoding: 'async', width: info.w, height: info.h }) : h('span', { class: 'tile-bg tile-bg--none', 'aria-hidden': 'true' }),
         h('span', { class: 'tile-ht', 'aria-hidden': 'true' }),
         h('span', { class: 'tile-sp', 'aria-hidden': 'true' }),
+        m.classified ? h('span', { class: 'tile-lock', 'aria-hidden': 'true', text: t('classified.head') }) : null,
         h('span', { class: 'tile-num burst', 'aria-hidden': 'true' }, num(m.num)),
         h('span', { class: 'tile-body' },
           h('span', { class: 'tile-tag', text: m.bonus ? t('missions.bonus') : L(m.tag) }),
@@ -187,6 +189,58 @@ const buildMissionDossier = () => {
   document.body.append(mdos);
 };
 
+const classifiedPanel = (m) => {
+  const n0 = (m.numbers || [])[0];
+  const head = `[ ${t('classified.head')}${n0 ? `: ${n0.v} ${L(n0.l).toUpperCase()} ${t('classified.verified')}` : ''} ]`;
+  const title = h('p', { class: 'cl-head', text: head });
+  const status = h('p', { class: 'cl-status', role: 'status', 'aria-live': 'polite' });
+  const bar = h('span', { class: 'cl-bar', 'aria-hidden': 'true' }, h('i'));
+  const body = h('div', { class: 'cl-body', hidden: true },
+    h('ul', { class: 'cl-nums' }, (m.numbers || []).map((n) => h('li', { class: 'knum' }, h('b', { text: n.v }), h('span', { text: L(n.l) })))),
+    h('ul', { class: 'cl-tags' }, clean(m.tech).map((x) => h('li', { class: 'tag', text: x }))),
+    L(m.note) ? h('p', { class: 'mdos-note', text: L(m.note) }) : null);
+  const btn = h('button', { class: 'btn btn-signal btn-sm', type: 'button', 'aria-expanded': 'false' }, svgIcon('i-eye'), t('classified.decrypt'));
+  const hud = h('div', { class: 'cl-hud', 'aria-hidden': 'true', html: '<svg viewBox="0 0 200 200"><circle class="r1" cx="100" cy="100" r="92"/><circle class="r2" cx="100" cy="100" r="74"/><circle class="r3" cx="100" cy="100" r="54"/><path class="hx" d="M100 52l42 24v48l-42 24-42-24V76z"/><line class="sw" x1="100" y1="100" x2="100" y2="8"/><use href="#i-bat" x="70" y="84" width="60" height="30"/></svg>' });
+  let busy = false;
+  const glyphs = '#%&01ABCDEF<>/\\=+*';
+  btn.addEventListener('click', () => {
+    if (busy) return;
+    if (btn.getAttribute('aria-expanded') === 'true') {
+      body.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.replaceChildren(svgIcon('i-eye'), t('classified.decrypt'));
+      status.textContent = '';
+      bar.firstChild.style.width = '0%';
+      sfx.close();
+      return;
+    }
+    busy = true;
+    sfx.click();
+    const steps = reducedMotion() ? 1 : 24;
+    let i = 0;
+    const tick = () => {
+      i += 1;
+      const f = i / steps;
+      status.textContent = `${t('classified.scan')} ${Math.round(f * 100)}%  ${head.split('').map((ch, k) => (k / head.length < f ? ch : (ch === ' ' ? ' ' : glyphs[Math.floor(Math.random() * glyphs.length)]))).join('')}`;
+      bar.firstChild.style.width = `${f * 100}%`;
+      if (!reducedMotion()) sfx.decrypt();
+      if (i < steps) setTimeout(tick, 60);
+      else {
+        busy = false;
+        body.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.replaceChildren(svgIcon('i-close'), t('classified.lock'));
+        status.textContent = head;
+        sfx.open();
+        document.dispatchEvent(new CustomEvent('rendered'));
+      }
+    };
+    tick();
+  });
+  return h('section', { class: 'mdos-evid classified' }, h('h3', { text: t('m.evidence') }),
+    h('div', { class: 'cl-box' }, hud, h('div', { class: 'cl-info' }, title, status, bar, btn, body)));
+};
+
 const fillMission = () => {
   const ms = store.missions;
   const idx = ms.findIndex((x) => x.id === ui.mission);
@@ -196,13 +250,13 @@ const fillMission = () => {
   const pane = (key, label, text) => h('section', { class: `kp kp-${key}` },
     h('h3', { class: 'kp-cap' }, label),
     h('p', { text: L(text) }));
-  const evid = cleanImgs(m.images);
+  const evid = clean(m.images);
   const mTitle = L(m.title);
-  scroll.replaceChildren(
+  fill(scroll, 
     h('header', { class: 'mdos-head' },
       h('span', { class: 'mdos-num burst', 'aria-hidden': 'true' }, num(m.num)),
       h('div', {},
-        h('p', { class: 'mdos-tag', text: `${m.bonus ? t('missions.bonus') : L(m.tag)}  |  ${L(m.period)}` }),
+        h('p', { class: 'mdos-tag', text: joinMeta(m.bonus ? t('missions.bonus') : L(m.tag), L(m.period)) }),
         h('h2', { id: 'mdos-title', text: mTitle }))),
     h('div', { class: 'kpgrid' },
       pane('k', t('m.context'), m.k), pane('r', t('m.role'), m.r), pane('p', t('m.process'), m.p), pane('h', t('m.result'), m.h)),
@@ -213,19 +267,20 @@ const fillMission = () => {
       h('section', { class: 'mdos-tech' },
         h('h3', { text: t('m.tech') }),
         h('ul', {}, (m.tech || []).map((x) => h('li', { class: 'tag', text: x }))),
-        clean(L(m.note)) ? h('p', { class: 'mdos-note', text: clean(L(m.note)) }) : null)),
-    !hasMedia(m) ? createClassified(m) : null,
-    evid.length || clean(m.videoUrl) ? h('section', { class: 'mdos-evid' },
+        m.note && L(m.note) ? h('p', { class: 'mdos-note', text: L(m.note) }) : null)),
+    m.id === 'm08' ? h('div', { class: 'mdos-sky', 'aria-hidden': 'true' }, h('div', { class: 'fleet-bat small' }, svgIcon('i-thebat', 'bat-svg'))) : null,
+    evid.length || m.videoUrl ? h('section', { class: 'mdos-evid' },
       h('h3', { text: t('m.evidence') }),
       h('div', { class: 'evid-grid' },
         m.videoUrl ? h('button', { class: 'cert-th cert-th--vid', type: 'button', onclick: () => viewer.open([{ type: 'video', url: m.videoUrl, caption: m.title }], 0, null) }, svgIcon('i-play'), h('span', { text: t('m.video') })) : null,
         evid.map((n, i) => thumbBtn(n, m.title, evid, i)))) : null,
+    m.classified || !(evid.length || m.videoUrl) ? classifiedPanel(m) : null,
     h('nav', { class: 'mdos-nav', 'aria-label': t('missions.title') },
       h('button', { class: 'btn btn-ghost', type: 'button', disabled: idx <= 0, onclick: () => stepMission(-1) }, svgIcon('i-chev-left'), t('m.prev')),
       h('button', { class: 'btn btn-ghost', type: 'button', disabled: idx >= ms.length - 1, onclick: () => stepMission(1) }, t('m.next'), svgIcon('i-chev-right'))));
-  if (m.num === 8) mountSky($('.mdos-head', scroll), 2);
   scroll.scrollTop = 0;
   $('.mdos-close', mdos).setAttribute('aria-label', t('m.close'));
+  document.dispatchEvent(new CustomEvent('rendered'));
 };
 
 const stepMission = (d) => {
@@ -240,19 +295,22 @@ const stepMission = (d) => {
 };
 
 export const openMission = (id) => {
+  if (mdos && !mdos.hidden) { stepTo(id); return; }
+  glide(() => doOpen(id));
+};
+
+const stepTo = (id) => { ui.mission = id; fillMission(); };
+
+const doOpen = (id) => {
   if (!mdos) buildMissionDossier();
-  if (mdos.hidden === false) return;
   ui.mission = id;
+  fillMission();
+  mdos.hidden = false;
+  lockScroll(true);
+  sfx.open();
   mdos.opener = document.activeElement;
-  const show = () => {
-    fillMission();
-    mdos.hidden = false;
-    lockScroll(true);
-    sfx.open();
-    mdosRelease = trapFocus(mdos, () => { if (!viewer.isOpen()) closeMission(); });
-    requestAnimationFrame(() => { mdos.classList.add('is-open'); $('.mdos-close', mdos).focus({ preventScroll: true }); });
-  };
-  if (reducedMotion()) show(); else { sfx.whoosh && sfx.whoosh(); flight(show); }
+  mdosRelease = trapFocus(mdos, () => { if (!viewer.isOpen()) closeMission(); });
+  requestAnimationFrame(() => { mdos.classList.add('is-open'); $('.mdos-close', mdos).focus({ preventScroll: true }); });
 };
 
 export function closeMission() {
@@ -292,11 +350,12 @@ const renderHki = () => {
 
 const renderPubs = () => h('div', { class: 'pubs' },
   h('p', { class: 'lead', text: t('pub.lead') }),
-  h('ol', { class: 'pub-list' }, publications.map((p) => h('li', { class: 'pub' },
-    h('p', { class: 'pub-meta', text: `${L(p.date)}  |  ${p.venue}` }),
+  h('ol', { class: 'pub-list' }, store.publications.map((p) => h('li', { class: 'pub' },
+    h('p', { class: 'pub-meta', text: joinMeta(L(p.date), p.venue) }),
     h('h3', { text: p.title }),
     h('p', { class: 'pub-auth' }, h('span', { text: `${t('pub.authors')}: ` }), p.authors),
-    h('a', { class: 'btn btn-ghost btn-sm', href: p.url, target: '_blank', rel: 'noopener' }, svgIcon('i-external'), t('pub.link'))))));
+    h('a', { class: 'btn btn-ghost btn-sm', href: p.url, target: '_blank', rel: 'noopener' }, svgIcon('i-external'), t('pub.link'))))),
+  );
 
 const renderAwards = () => {
   const f = ui.awardsFilter;
@@ -310,7 +369,7 @@ const renderAwards = () => {
       h('div', { class: 'award-main' },
         h('p', { class: 'award-res', text: L(a.result) }),
         h('h3', { text: L(a.name) }),
-        h('p', { class: 'award-org', text: `${a.org}  |  ${L(a.date)}` })),
+        h('p', { class: 'award-org', text: joinMeta(a.org, L(a.date)) })),
       a.certs && a.certs.length
         ? h('div', { class: 'award-certs', role: 'group', 'aria-label': `${a.certs.length} ${t('awards.certs')}` }, a.certs.map((c, i) => thumbBtn(c, certCaption(a), a.certs, i)))
         : h('p', { class: 'award-none', text: t('awards.noCert') })))));
@@ -351,7 +410,7 @@ export const renderArchive = () => {
     }
   }, t(`archive.${k}`))));
   const active = defs.find(([k]) => k === ui.archiveTab);
-  box.replaceChildren(h('div', { class: 'panel', role: 'tabpanel', id: `panel-${active[0]}`, 'aria-labelledby': `tab-${active[0]}`, tabindex: '0' }, active[1]()));
+  fill(box, h('div', { class: 'panel', role: 'tabpanel', id: `panel-${active[0]}`, 'aria-labelledby': `tab-${active[0]}`, tabindex: '0' }, active[1]()));
 };
 
 export const renderGallery = () => {
@@ -374,34 +433,32 @@ export const renderGallery = () => {
   }));
 };
 
+export const videoViewerItems = () => store.videos.map((v) => (v.film ? { type: 'film', caption: v.title } : { type: 'video', url: v.url, caption: v.title }));
+
+const nodeForEmbed = (emb, title) => {
+  const wrap = h('div', { class: 'vid-frame', style: { aspectRatio: emb.ratio } });
+  if (emb.kind === 'iframe') wrap.append(h('iframe', { src: emb.src, title, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' }));
+  else if (emb.kind === 'video') wrap.append(h('video', { src: emb.src, controls: true, playsinline: true }));
+  else wrap.append(h('a', { class: 'btn btn-signal', href: emb.src, target: '_blank', rel: 'noopener', text: t('video.open') }));
+  return wrap;
+};
+
+let filmInst = null;
+
 export const renderVideos = () => {
   const box = $('#videos');
   if (!box) return;
   box.replaceChildren(...store.videos.map((v, i) => {
-    const emb = embedFor(v.url) || { kind: 'link', src: v.url || '#', ratio: '16 / 9' };
-    const poster = imgInfo(v.poster || 'photo-portrait');
     const title = L(v.title);
     const card = h('article', { class: `vid${i === 0 ? ' vid--main' : ''}` });
-    const play = () => {
-      sfx.signal();
-      const wrap = h('div', { class: 'vid-frame', style: { aspectRatio: (v.local || v.motion) ? '16 / 9' : emb.ratio } });
-      if (v.local || v.motion) wrap.append(mountProfilePlayer({ local: v.local, title }));
-      else if (emb.kind === 'iframe') wrap.append(h('iframe', { src: emb.src, title, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' }));
-      else if (emb.kind === 'video') wrap.append(h('video', { src: emb.src, controls: true, autoplay: true, playsinline: true }));
-      else wrap.append(h('a', { class: 'btn btn-primary', href: emb.src, target: '_blank', rel: 'noopener', text: t('video.open') }));
-      stage.replaceChildren(wrap);
-      stage.classList.add('is-playing');
-    };
-    const stage = h('div', { class: 'vid-stage' },
-      h('button', { class: 'vid-poster', type: 'button', onclick: play, 'aria-label': `${t('hero.video')}: ${title}` },
-        h('img', { src: poster.thumb, alt: '', width: poster.w, height: poster.h, loading: 'lazy' }),
-        h('span', { class: 'vid-play burst', 'aria-hidden': 'true' }, svgIcon('i-play')),
-        h('span', { class: 'vid-title', text: title })));
-    card.append(stage,
-      h('div', { class: 'vid-actions' },
-        h('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: (e) => { sfx.click(); const live = stage.querySelector('.motion'); if (live && live.pause) live.pause(); viewer.open(store.videos.map((x) => ({ type: 'video', url: x.url, local: x.local, motion: x.motion, caption: x.title })), i, e.currentTarget); } }, svgIcon('i-expand'), t('dossier.full')),
-        v.url ? h('a', { class: 'btn btn-ghost btn-sm', href: v.url, target: '_blank', rel: 'noopener' }, svgIcon('i-external'), t('video.open')) : null),
-      v.url ? h('p', { class: 'note', text: t('video.fallback') }) : null);
+    if (v.film) {
+      const film = filmInst || (filmInst = createFilm());
+      card.append(h('h3', { class: 'vid-title', text: title }), h('div', { class: 'vid-stage' }, film.el));
+      return card;
+    }
+    const emb = embedFor(v.url);
+    card.append(h('h3', { class: 'vid-title', text: title }), h('div', { class: 'vid-stage is-reel' }, nodeForEmbed(emb, title)),
+      h('div', { class: 'vid-actions' }, h('a', { class: 'btn btn-ghost btn-sm', href: v.url, target: '_blank', rel: 'noopener' }, svgIcon('i-external'), t('video.open'))));
     return card;
   }));
 };
@@ -418,7 +475,7 @@ const flipTo = (n, dir) => {
   const fresh = h('img', { src: info.src, alt: `${t('dossier.page')} ${next}`, width: info.w, height: info.h, draggable: 'false' });
   ui.dossier = next;
   sfx.page();
-  if (reducedMotion() || !old) { book.replaceChildren(fresh); } else {
+  if (reducedMotion() || !old) { fill(book, fresh); } else {
     book.prepend(fresh);
     old.classList.add('book-over');
     old.animate([{ transform: 'rotateY(0)', opacity: 1 }, { transform: `rotateY(${dir > 0 ? -95 : 95}deg)`, opacity: 0.2 }], { duration: 520, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }).onfinish = () => old.remove();
@@ -442,7 +499,7 @@ export const renderDossier = () => {
   let sx = null;
   page.addEventListener('pointerdown', (e) => { sx = e.clientX; });
   page.addEventListener('pointerup', (e) => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) flipTo(ui.dossier + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
-  box.replaceChildren(
+  fill(box, 
     h('div', { class: 'book-stage' }, page),
     h('div', { class: 'book-ctl' },
       h('button', { class: 'btn btn-ghost', type: 'button', id: 'book-prev', disabled: ui.dossier === 1, onclick: () => flipTo(ui.dossier - 1, -1) }, svgIcon('i-chev-left'), t('dossier.prev')),
@@ -450,7 +507,7 @@ export const renderDossier = () => {
       h('button', { class: 'btn btn-ghost', type: 'button', id: 'book-next', disabled: ui.dossier === dossierPages, onclick: () => flipTo(ui.dossier + 1, 1) }, t('dossier.next'), svgIcon('i-chev-right'))),
     thumbs,
     h('div', { class: 'book-acts' },
-      h('button', { class: 'btn btn-primary', type: 'button', onclick: (e) => { sfx.click(); viewer.open(dossierNames.map((n, i) => ({ type: 'image', src: imgInfo(n).src, thumb: imgInfo(n).thumb, w: imgInfo(n).w, h: imgInfo(n).h, caption: `${t('dossier.page')} ${i + 1}` })), ui.dossier - 1, e.currentTarget); } }, svgIcon('i-expand'), t('dossier.full')),
+      h('button', { class: 'btn btn-signal', type: 'button', onclick: (e) => { sfx.click(); viewer.open(dossierNames.map((n, i) => ({ type: 'image', src: imgInfo(n).src, thumb: imgInfo(n).thumb, w: imgInfo(n).w, h: imgInfo(n).h, caption: `${t('dossier.page')} ${i + 1}` })), ui.dossier - 1, e.currentTarget); } }, svgIcon('i-expand'), t('dossier.full')),
       h('a', { class: 'btn btn-ghost', href: 'assets/files/Career_Portfolio_Misel_Rajasyah.pdf', download: '' }, svgIcon('i-download'), t('dossier.dl'))));
 };
 
@@ -465,13 +522,13 @@ export const renderCv = () => {
         h('h4', { text: t(`cv.${key}`) }),
         h('p', { text: t(`cv.${key}d`) }),
         h('div', { class: 'cv-acts' },
-          h('button', { class: 'btn btn-primary btn-sm', type: 'button', onclick: (e) => openImages(set.pages, 0, e.currentTarget, t(`cv.${key}`)) }, svgIcon('i-eye'), t('cv.preview')),
+          h('button', { class: 'btn btn-signal btn-sm', type: 'button', onclick: (e) => openImages(set.pages, 0, e.currentTarget, t(`cv.${key}`)) }, svgIcon('i-eye'), t('cv.preview')),
           h('a', { class: 'btn btn-ghost btn-sm', href: set.file, download: '' }, svgIcon('i-download'), t('cv.download')))));
   };
   const a = card('ats', cvSets.ats);
   const d = card('design', cvSets.design);
   [a, d].forEach((c, i) => { const th = $('.cv-th', c); if (th) th.onclick = (e) => openImages((i ? cvSets.design : cvSets.ats).pages, 0, e.currentTarget.querySelector('img'), t(i ? 'cv.design' : 'cv.ats')); });
-  box.replaceChildren(a, d);
+  fill(box, a, d);
 };
 
 export const renderContact = () => {
@@ -500,7 +557,7 @@ export const renderContact = () => {
     h('span', { class: 'crow-ico' }, svgIcon(icon)),
     h('div', { class: 'crow-main' }, h('span', { class: 'crow-l', text: label }), h('a', { href, target: href.startsWith('http') ? '_blank' : null, rel: href.startsWith('http') ? 'noopener' : null, text })),
     copyVal ? h('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: (e) => copy(copyVal, e.currentTarget), text: t('contact.copy') }) : null);
-  box.replaceChildren(
+  fill(box, 
     row(t('contact.email'), site.email, `mailto:${site.email}`, site.email, 'i-mail'),
     row(t('contact.wa'), site.phone, `https://wa.me/${site.phoneWa}`, site.phone, 'i-phone'),
     row(t('contact.li'), 'linkedin.com/in/misel-rajasyah-hadi-putra', site.linkedin, site.linkedin, 'i-link'),
@@ -514,7 +571,6 @@ export const renderAll = () => {
   renderTargets();
   renderReadiness();
   renderPlan();
-  renderPlanTrack();
   renderSkills();
   renderMissionFilters();
   renderMissionGrid();

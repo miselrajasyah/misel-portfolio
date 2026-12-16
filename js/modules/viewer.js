@@ -1,7 +1,7 @@
 import { h, $, svgIcon, trapFocus, lockScroll, reducedMotion, embedFor } from './util.js';
 import { t, L } from '../i18n/i18n.js';
 import { sfx } from './sound.js';
-import { mountProfilePlayer } from './player.js';
+import { createFilm } from './film.js';
 
 let root;
 let state = { items: [], index: 0, origin: null, opener: null };
@@ -89,7 +89,7 @@ const onWheel = (e) => {
 };
 
 const onDown = (e) => {
-  if (e.target.closest('iframe, video, .motion')) return;
+  if (e.target.closest('iframe, video, .film, button, input, a')) return;
   refs.stage.setPointerCapture(e.pointerId);
   drag = { x: e.clientX, y: e.clientY, ox: zoom.x, oy: zoom.y, moved: false, t: Date.now() };
   swipe = { x: e.clientX, y: e.clientY };
@@ -181,17 +181,22 @@ const show = (i, first = false) => {
     refs.bar.classList.remove('is-video');
     if (first) im.addEventListener('load', () => flip(state.origin, im), { once: true });
     else if (!reducedMotion()) im.animate([{ opacity: 0, transform: 'translateX(24px) skewX(-3deg)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
-  } else {
-    const emb = it.embed || embedFor(it.url) || { kind: 'link', src: it.url || '#', ratio: '16 / 9', source: it.url || '' };
+  } else if (it.type === 'film') {
+    const film = createFilm({ autoplay: true });
+    refs.stage.append(h('div', { class: 'vw-film' }, film.el));
     refs.dl.hidden = true;
-    refs.open.hidden = !it.url;
-    refs.open.href = emb.source || it.url || '#';
+    refs.open.hidden = true;
     refs.bar.classList.add('is-video');
-    const wrap = h('div', { class: `vw-video${(it.local || it.motion) ? ' is-motion' : ''}`, style: (it.local || it.motion) ? {} : { aspectRatio: emb.ratio } });
-    if (it.local || it.motion) wrap.append(mountProfilePlayer({ local: it.local, title: captionOf(it) }));
-    else if (emb.kind === 'iframe') wrap.append(h('iframe', { src: emb.src, title: captionOf(it), allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, loading: 'lazy', referrerpolicy: 'strict-origin-when-cross-origin' }));
+  } else {
+    const emb = it.embed || embedFor(it.url);
+    refs.dl.hidden = true;
+    refs.open.hidden = false;
+    refs.open.href = emb.source || it.url;
+    refs.bar.classList.add('is-video');
+    const wrap = h('div', { class: 'vw-video', style: { aspectRatio: emb.ratio } });
+    if (emb.kind === 'iframe') wrap.append(h('iframe', { src: emb.src, title: captionOf(it), allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, loading: 'lazy', referrerpolicy: 'strict-origin-when-cross-origin' }));
     else if (emb.kind === 'video') wrap.append(h('video', { src: emb.src, controls: true, playsinline: true, preload: 'metadata' }));
-    else wrap.append(h('a', { class: 'btn btn-primary', href: emb.src, target: '_blank', rel: 'noopener', text: t('video.open') }));
+    else wrap.append(h('a', { class: 'btn btn-signal', href: emb.src, target: '_blank', rel: 'noopener', text: t('video.open') }));
     refs.stage.append(wrap);
   }
   refs.caption.textContent = captionOf(it);

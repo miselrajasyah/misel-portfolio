@@ -3,12 +3,15 @@ import { IMG_SIZE } from '../data/image-sizes.js';
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
+const BAD = (v) => v === 'null' || v === 'undefined' || v === 'NaN';
+export const joinMeta = (...parts) => parts.filter((x) => x != null && x !== false && String(x).trim() !== '' && !BAD(String(x))).join('  |  ');
+
 export const h = (tag, attrs = {}, ...kids) => {
   const node = document.createElement(tag);
   Object.entries(attrs || {}).forEach(([k, v]) => {
     if (v === false || v == null) return;
     if (k === 'class') node.className = v;
-    else if (k === 'text') node.textContent = v;
+    else if (k === 'text') node.textContent = BAD(String(v)) ? '' : v;
     else if (k === 'html') node.innerHTML = v;
     else if (k === 'style' && typeof v === 'object') Object.entries(v).forEach(([sk, sv]) => { if (sk.startsWith('--')) node.style.setProperty(sk, sv); else node.style[sk] = sv; });
     else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
@@ -17,6 +20,7 @@ export const h = (tag, attrs = {}, ...kids) => {
   });
   kids.flat().forEach((c) => {
     if (c == null || c === false) return;
+    if (!c.nodeType && BAD(String(c))) return;
     node.append(c.nodeType ? c : document.createTextNode(String(c)));
   });
   return node;
@@ -36,7 +40,7 @@ export const svgIcon = (id, cls = 'ico') => {
 export const imgInfo = (name) => {
   if (/^(https?:|data:|blob:)/.test(name)) return { src: name, thumb: name, w: 1200, h: 800 };
   const size = IMG_SIZE[name] || [1200, 800];
-  return { src: `assets/img/full/${name}.webp`, thumb: `assets/img/thumb/${name}.webp`, w: size[0], h: size[1] };
+  return { src: `assets/img/full/${name}.webp?v=2`, thumb: `assets/img/thumb/${name}.webp?v=2`, w: size[0], h: size[1] };
 };
 
 export const safeStore = {
@@ -94,14 +98,3 @@ export const embedFor = (url) => {
   } catch { return null; }
   return { kind: 'link', src: url, ratio: '16 / 9', source: url };
 };
-
-/* Never let a null/undefined/false child become the literal text "null" (native DOM stringifies them). */
-['replaceChildren', 'append', 'prepend', 'before', 'after'].forEach((fn) => {
-  [Element.prototype, DocumentFragment.prototype].forEach((proto) => {
-    const orig = proto[fn];
-    if (!orig || orig.__safe) return;
-    const safe = function (...nodes) { return orig.apply(this, nodes.flat(Infinity).filter((n) => n != null && n !== false && n !== true)); };
-    safe.__safe = true;
-    proto[fn] = safe;
-  });
-});

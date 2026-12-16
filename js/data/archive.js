@@ -53,18 +53,27 @@ export const publications = [
     year: 2026,
     date: L('Jun 2026', 'Jun 2026', '2026年6月'),
     title: 'Jika Lima Pemuda Bisa Mengangkat 351 Ton Sampah dalam 7 Hari, Mengapa Negara Butuh Puluhan Tahun? Menggagas BERSIH.IN sebagai Ekosistem Digital Penjaga Sungai Indonesia',
-    venue: 'ResearchGate (Research Proposal)',
+    venue: 'ResearchGate',
     authors: 'Misel Rajasyah Hadi Putra, Dewi Retno Dewanti, Khalida Maulidia',
     url: 'https://doi.org/10.13140/RG.2.2.23577.79204'
   },
   {
-    id: 'pub-aicritical',
+    id: 'pub-ai-critical',
     year: 2026,
     date: L('Mei 2026', 'May 2026', '2026年5月'),
     title: 'Kajian Kritis Platform AI dan Urgensi Cakap sebagai Jawaban atas Krisis Critical Thinking Siswa Generasi Copy-Paste menuju Society 5.0',
-    venue: 'ResearchGate (Research Proposal)',
+    venue: 'ResearchGate',
     authors: 'Misel Rajasyah Hadi Putra, Dewi Retno Dewanti, Ahmad Yusronil Wafi',
     url: 'https://doi.org/10.13140/RG.2.2.30288.67840'
+  },
+  {
+    id: 'pub-greenwashing',
+    year: 2025,
+    date: L('Nov 2025', 'Nov 2025', '2025年11月'),
+    title: 'Akankah Transparansi Digital Mengakhiri Era Greenwashing? Menelusuri Potensi Platform Pengawasan Kolaboratif dalam Transformasi Green Audit',
+    venue: 'ResearchGate',
+    authors: 'Misel Rajasyah Hadi Putra, Wardatus Saniyyah, Aminnul Khafid',
+    url: 'https://doi.org/10.13140/RG.2.2.29974.10563/1'
   },
   {
     id: 'pub-python',
@@ -74,15 +83,6 @@ export const publications = [
     venue: 'MATHEdunesa',
     authors: 'Misel Rajasyah Hadi Putra, Tatag Yuli Eko Siswono, Novita Vindri Harini',
     url: 'https://ejournal.unesa.ac.id/index.php/mathedunesa/article/view/67265'
-  },
-  {
-    id: 'pub-greenwash',
-    year: 2025,
-    date: L('Nov 2025', 'Nov 2025', '2025年11月'),
-    title: 'Akankah Transparansi Digital Mengakhiri Era Greenwashing? Menelusuri Potensi Platform Pengawasan Kolaboratif dalam Transformasi Green Audit',
-    venue: 'ResearchGate (Research Proposal)',
-    authors: 'Misel Rajasyah Hadi Putra, Wardatus Saniyyah, Aminnul Khafid',
-    url: 'https://doi.org/10.13140/RG.2.2.29974.10563/1'
   },
   {
     id: 'pub-floodguard',
@@ -112,19 +112,19 @@ export const publications = [
     url: 'https://doi.org/10.13140/RG.2.2.26560.60164'
   },
   {
-    id: 'pub-prasada',
+    id: 'pub-mk-age-limit',
     year: 2024,
-    date: L('Jan 2024', 'Jan 2024', '2024年1月'),
+    date: L('Mar 2024', 'Mar 2024', '2024年3月'),
     title: 'The Influence of Power on Decisions Constitutional Court (MK) Concerning the Age Limit for Vice Presidential Candidates in 2023',
     venue: 'Jurnal Hukum Prasada 11(1):37-45',
     authors: 'Misel Rajasyah Hadi Putra, Doni Hendrik, Nilma Suryani',
     url: 'https://doi.org/10.22225/jhp.11.1.2024.37-45'
   },
   {
-    id: 'pub-nagari',
+    id: 'pub-president-term',
     year: 2024,
     date: L('Feb 2024', 'Feb 2024', '2024年2月'),
-    title: "The Behind Discourse on the Extension of the President's Term of Office",
+    title: 'The Behind Discourse on the Extension of the President\'s Term of Office',
     venue: 'Nagari Law Review 7(2):420-429',
     authors: 'Misel Rajasyah Hadi Putra, Nilma Suryani',
     url: 'https://doi.org/10.25077/nalrev.v.7.i.2.p.420-429.2023'
@@ -139,7 +139,7 @@ export const awards = [
   A({ id: 'aw-iconlab-2026', level: 'univ', year: 2026, name: L('ICONLAB 2026, Karya Tulis Ilmiah', 'ICONLAB 2026, Scientific Writing', 'ICONLAB 2026 学術論文部門'), org: 'HIMA Ilmu Komputer FMIPA UNNES', date: L('23 Mei 2026', '23 May 2026', '2026年5月23日'), result: L('Juara 3', '3rd Place', '第3位'), certs: ['kv-iconlab-2026'] }),
   A({ id: 'aw-bwai-2026', level: 'univ', year: 2026, name: L('Build with AI Surabaya 2026 (Google Cloud dan NVIDIA)', 'Build with AI Surabaya 2026 (Google Cloud and NVIDIA)', 'Build with AI Surabaya 2026(Google CloudとNVIDIA)'), org: 'Google Cloud, NVIDIA', date: L('2026', '2026', '2026年'), result: L('Top 3 Best Teamwork (USD 1,000) dan Top 3 Capture The Flag (USD 500)', 'Top 3 Best Teamwork (USD 1,000) and Top 3 Capture The Flag (USD 500)', 'Best Teamwork第3位(1,000米ドル)とCapture The Flag第3位(500米ドル)'), certs: ['kv-bwai-2026'] }),
   A({ id: 'aw-fisme-2026', level: 'univ', year: 2026, name: L('FISME 2026, 3-Minute STEM Video Competition', 'FISME 2026, 3-Minute STEM Video Competition', 'FISME 2026 3分間STEM動画コンペ'), org: 'FISME', date: L('Jun 2026', 'Jun 2026', '2026年6月'), result: L('Gold Award, video TEMPLE ZONE VR', 'Gold Award, TEMPLE ZONE VR video', '金賞(TEMPLE ZONE VR動画)'), certs: ['kg-05'] }),
-  A({ id: 'aw-audithink-2025', level: 'univ', year: 2025, name: L('AudiThink BAK 15 PKN STAN 2025, National Essay Competition', 'AudiThink BAK 15 PKN STAN 2025, National Essay Competition', 'AudiThink BAK 15 PKN STAN 2025 全国エッセイコンテスト'), org: 'PKN STAN', date: L('Nov 2025', 'Nov 2025', '2025年11月'), result: L('Juara 3', '3rd Place', '第3位'), certs: ['kv-audithink-2025'] }),
+  A({ id: 'aw-audithink-2025', level: 'univ', year: 2025, name: L('AudiThink BAK 15 PKN STAN 2025, National Essay Competition', 'AudiThink BAK 15 PKN STAN 2025, National Essay Competition', 'AudiThink BAK 15 PKN STAN 2025 全国エッセイコンテスト'), org: 'PKN STAN', date: L('23 Nov 2025', '23 Nov 2025', '2025年11月23日'), result: L('Juara 3', '3rd Place', '第3位'), certs: ['kv-audithink-2025'] }),
   A({ id: 'aw-htw-binus', level: 'univ', year: 2025, name: L('Hack The World Competition, BINUS University', 'Hack The World Competition, BINUS University', 'Hack The World Competition(BINUS大学)'), org: 'BINUS University', date: L('2025', '2025', '2025年'), result: L('Top 3 Best Backend Architecture (Rp 35.000.000) dan Top 5 Innovation in AI Mechanism (Rp 15.000.000)', 'Top 3 Best Backend Architecture (Rp 35,000,000) and Top 5 Innovation in AI Mechanism (Rp 15,000,000)', 'Best Backend Architecture第3位(3,500万ルピア)とInnovation in AI Mechanism第5位(1,500万ルピア)'), certs: ['kv-htw-binus', 'kg-29'] }),
   A({ id: 'aw-skilio-2025', level: 'univ', year: 2025, name: L('SKILIO Tech Skill Challenge 2025', 'SKILIO Tech Skill Challenge 2025', 'SKILIO Tech Skill Challenge 2025'), org: 'NUS School of Computing, CeNCE', date: L('2025', '2025', '2025年'), result: L('Silver Award', 'Silver Award', '銀賞'), certs: ['kv-skilio-cert', 'kv-skilio-photo', 'photo-skilio-desk', 'me-skilio'] }),
   A({ id: 'aw-incresma-2025', level: 'univ', year: 2025, name: L('InCIReSMa 2025 ke-2, bidang STEM Education', '2nd InCIReSMa 2025, STEM Education scope', '第2回InCIReSMa 2025 STEM教育分野'), org: 'FMIPA UNESA', date: L('19 Jul 2025', '19 Jul 2025', '2025年7月19日'), result: L('Presenter dan Best Presenter', 'Presenter and Best Presenter', '発表者およびBest Presenter'), certs: ['kul-incresma-best-2025', 'kul-incresma-presenter-2025'] }),
@@ -167,6 +167,8 @@ export const languages = [
 ];
 
 export const programmes = [
+  { id: 'p-vinix-intern', date: L('28 Des 2025', '28 Dec 2025', '2025年12月28日'), name: L('Sertifikat Magang PT VINIX SEVEN AURUM, Peserta MSIB Batch 3', 'Internship Certificate, PT VINIX SEVEN AURUM, MSIB Batch 3 Participant', 'PT VINIX SEVEN AURUMインターン修了証(MSIBバッチ3)'), detail: L('Divisi Pengembangan Pendidikan dan Pembelajaran Daring, predikat sangat baik', 'Education Development and Online Learning division, completed with a very good result', '教育開発・オンライン学習部門、「非常に良好」で修了'), imgs: ['vinix-internship', 'vinix-independent-study'] },
+  { id: 'p-vinix-train', date: L('Sep sampai Des 2025', 'Sep to Dec 2025', '2025年9月〜12月'), name: L('7 Sertifikat Pelatihan VINIX7: 6 soft skill dan English for Business Professionals and AI', '7 VINIX7 Training Certificates: 6 soft skills and English for Business Professionals and AI', 'VINIX7の研修修了証7枚:ソフトスキル6件とEnglish for Business Professionals and AI'), detail: L('Skripsi, personal branding, Gen Z, SDG, kecerdasan emosional, bahasa Inggris untuk karier global', 'Thesis writing, personal branding, Gen Z, SDG, emotional intelligence, English for global careers', '卒論、パーソナルブランディング、Z世代、SDG、感情知性、グローバルキャリアのための英語'), imgs: ['vinix-softskill-1', 'vinix-softskill-2', 'vinix-softskill-3', 'vinix-softskill-4', 'vinix-softskill-5', 'vinix-softskill-6', 'vinix-english-ai'] },
   { id: 'p-aus', date: L('Jul 2025', 'Jul 2025', '2025年7月'), name: L('Asian Undergraduate Symposium 2025, NUS College', 'Asian Undergraduate Symposium 2025, NUS College', 'Asian Undergraduate Symposium 2025(NUS College)'), detail: L('Sertifikat partisipasi dan lencana peserta', 'Certificate of participation and participant badge', '参加証明書と参加者バッジ'), imgs: ['kv-aus-2025', 'cred-aus-badge'] },
   { id: 'p-ui', date: L('Des 2025', 'Dec 2025', '2025年12月'), name: L('Computer Science Advanced Camp 2025, Universitas Indonesia', 'Computer Science Advanced Camp 2025, Universitas Indonesia', 'Computer Science Advanced Camp 2025(インドネシア大学)'), detail: L('Fokus: kecerdasan buatan dan rekayasa perangkat lunak', 'Focus: artificial intelligence and software engineering', '重点分野:人工知能とソフトウェア工学'), imgs: ['kv-ui-camp-2025'] },
   { id: 'p-taipei', date: L('Jan 2025', 'Jan 2025', '2025年1月'), name: L('International gPBL STEM Automation Workshop, Taipei Tech', 'International gPBL STEM Automation Workshop, Taipei Tech', '国際gPBL STEMオートメーションワークショップ(台北科技大学)'), detail: L('50 jam akademik', '50 academic hours', '学習時間50時間'), imgs: ['kv-taipei-2025'] },

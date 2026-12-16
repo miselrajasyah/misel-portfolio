@@ -4,7 +4,7 @@ import { setRemote } from './store.js';
 let api = null;
 let loading = null;
 const unsubs = [];
-const COLS = ['missions', 'awards', 'copyrights', 'photos', 'videos'];
+const COLS = ['missions', 'awards', 'copyrights', 'photos', 'videos', 'publications'];
 
 export const cmsConfigured = () => isFirebaseConfigured();
 export const cmsReady = () => Boolean(api);

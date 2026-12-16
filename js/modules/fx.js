@@ -1,75 +1,38 @@
-import { $, $$, finePointer, reducedMotion } from './util.js';
-import { sfx, isMusicOn, isUnlocked, onAudioChange, setMusic, isMuted, setMuted, isPlaying } from './sound.js';
-import { onSection } from './scrolly.js';
+import { $, $$, finePointer, reducedMotion, safeStore } from './util.js';
+import { sfx } from './sound.js';
 import { t } from '../i18n/i18n.js';
 
-/* ---------- 3D tilt ---------- */
-const CARD = '[data-tilt],.story-panel,.plan-step,.target,.pillar,.philo,.tile,.kp,.hki-card,.pub,.award,.lang-card,.prog,.crow,.stat,.panel-shot,.assess-item,.knum,.tool,.ph-btn,.vid,.cv-card,.skill,.chip-card';
+const NS = 'http://www.w3.org/2000/svg';
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-/* Interactive cards: 3D tilt toward the pointer, moving spotlight, lift, press and ripple. */
 export const initTilt = () => {
-  const fine = finePointer() && !reducedMotion();
+  if (!finePointer() || reducedMotion()) return;
   let cur = null;
-  const glowOf = (el) => {
-    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
-    let g = el.querySelector(':scope > .fx-glow');
-    if (!g) { g = document.createElement('span'); g.className = 'fx-glow'; g.setAttribute('aria-hidden', 'true'); el.append(g); }
-    return g;
-  };
-  const leave = () => {
-    if (!cur) return;
-    cur.classList.remove('is-tilting', 'is-pressed');
-    ['--rx', '--ry', '--gx', '--gy'].forEach((k) => cur.style.removeProperty(k));
-    cur = null;
-  };
-  if (fine) {
-    document.addEventListener('pointermove', (e) => {
-      const el = e.target.closest && e.target.closest(CARD);
-      if (cur && cur !== el) leave();
-      if (!el) return;
-      if (cur !== el) { cur = el; el.classList.add('fx-card'); glowOf(el); }
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      const k = Math.min(1, 520 / Math.max(r.width, r.height));
-      el.style.setProperty('--ry', `${((px - 0.5) * 12 * k).toFixed(2)}deg`);
-      el.style.setProperty('--rx', `${((0.5 - py) * 10 * k).toFixed(2)}deg`);
-      el.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
-      el.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
-      el.classList.add('is-tilting');
-    }, { passive: true });
-    document.addEventListener('pointerleave', leave, true);
-    document.addEventListener('scroll', () => { if (cur) leave(); }, { passive: true });
-  }
-  // press + ripple (also on touch)
-  document.addEventListener('pointerdown', (e) => {
-    const el = e.target.closest && e.target.closest(CARD);
+  document.addEventListener('pointermove', (e) => {
+    const el = e.target.closest && e.target.closest('[data-tilt]');
+    if (cur && cur !== el) { cur.style.removeProperty('--rx'); cur.style.removeProperty('--ry'); cur.classList.remove('is-tilting'); }
+    cur = el;
     if (!el) return;
-    el.classList.add('fx-card', 'is-pressed');
-    if (reducedMotion()) return;
     const r = el.getBoundingClientRect();
-    const rip = document.createElement('span');
-    rip.className = 'fx-ripple';
-    rip.style.left = `${e.clientX - r.left}px`;
-    rip.style.top = `${e.clientY - r.top}px`;
-    el.append(rip);
-    setTimeout(() => rip.remove(), 700);
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--ry', `${((px - 0.5) * 10).toFixed(2)}deg`);
+    el.style.setProperty('--rx', `${((0.5 - py) * 8).toFixed(2)}deg`);
+    el.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+    el.classList.add('is-tilting');
   }, { passive: true });
-  const up = (e) => { const el = e.target.closest && e.target.closest('.is-pressed'); if (el) el.classList.remove('is-pressed'); document.querySelectorAll('.is-pressed').forEach((n) => n.classList.remove('is-pressed')); };
-  document.addEventListener('pointerup', up, true);
-  document.addEventListener('pointercancel', up, true);
+  document.addEventListener('pointerleave', () => { if (cur) { cur.classList.remove('is-tilting'); cur.style.removeProperty('--rx'); cur.style.removeProperty('--ry'); cur = null; } }, true);
 };
 
-/* ---------- count-up stats ---------- */
 const countUp = (el) => {
   const target = Number(el.dataset.count);
   const dec = Number(el.dataset.decimals || 0);
   const suf = el.dataset.suffix || '';
   if (reducedMotion()) { el.textContent = target.toFixed(dec) + suf; return; }
   const t0 = performance.now();
-  const dur = 1300;
   const tick = (now) => {
-    const p = Math.min(1, (now - t0) / dur);
+    const p = Math.min(1, (now - t0) / 1300);
     const e = 1 - Math.pow(1 - p, 3);
     el.textContent = (target * e).toFixed(dec) + (p === 1 ? suf : '');
     if (p < 1) requestAnimationFrame(tick);
@@ -77,120 +40,123 @@ const countUp = (el) => {
   requestAnimationFrame(tick);
 };
 
-export const initObservers = () => {
-  const stats = $('#stats');
-  if (!stats) return;
-  const once = new IntersectionObserver((es) => es.forEach((en) => {
-    if (en.isIntersecting) { $$('[data-count]', stats).forEach(countUp); once.disconnect(); }
-  }), { threshold: 0.4 });
-  once.observe(stats);
-};
-
 export const recount = () => {
   const stats = $('#stats');
   if (stats) $$('[data-count]', stats).forEach((n) => { n.textContent = Number(n.dataset.count).toFixed(Number(n.dataset.decimals || 0)) + (n.dataset.suffix || ''); });
 };
 
-/* ---------- Gotham rain (fixed background) ---------- */
-export const initRain = () => {
-  const cv = $('#rain');
-  if (!cv || reducedMotion()) return;
-  const c = cv.getContext('2d');
-  let W = 0, H = 0;
-  const drops = [];
-  const size = () => {
-    W = cv.width = innerWidth;
-    H = cv.height = innerHeight;
-    drops.length = 0;
-    const n = Math.min(170, Math.round(W / 9));
-    for (let i = 0; i < n; i++) drops.push({ x: Math.random() * W, y: Math.random() * H, l: 10 + Math.random() * 18, v: 700 + Math.random() * 700, a: .05 + Math.random() * .14 });
-  };
-  size();
-  addEventListener('resize', size);
-  let last = performance.now();
-  const frame = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
-    c.clearRect(0, 0, W, H);
-    c.lineWidth = 1;
-    for (const d of drops) {
-      d.y += d.v * dt;
-      d.x -= d.v * dt * 0.18;
-      if (d.y > H) { d.y = -d.l; d.x = Math.random() * (W + 120); }
-      c.strokeStyle = `rgba(220,231,242,${d.a})`;
-      c.beginPath();
-      c.moveTo(d.x, d.y);
-      c.lineTo(d.x + d.l * 0.18, d.y - d.l);
-      c.stroke();
-    }
-    requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
+export const initObservers = () => {
+  const heads = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-seen'); heads.unobserve(en.target); } }), { threshold: 0.35 });
+  $$('.sec-head').forEach((n) => heads.observe(n));
+  const stats = $('#stats');
+  if (stats) {
+    const once = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { $$('[data-count]', stats).forEach(countUp); once.disconnect(); }
+    }), { threshold: 0.4 });
+    once.observe(stats);
+  }
 };
 
-/* ---------- Flight transition: a night-wing glides across the screen ---------- */
-let flying = false;
-export const flight = (mid) => new Promise((resolve) => {
-  const el = $('#flight');
-  const wing = el && $('.flight-wing', el);
-  if (!el || !wing || reducedMotion() || flying) { if (mid) mid(); resolve(); return; }
-  flying = true;
-  const D = 1250;
-  el.classList.add('is-on');
-  sfx.whoosh();
-  const cv = $('#flight-fx');
-  const c = cv.getContext('2d');
-  const W = cv.width = innerWidth;
-  const H = cv.height = innerHeight;
-  const rain = Array.from({ length: 130 }, () => ({ x: Math.random() * W * 1.3, y: Math.random() * H, l: 24 + Math.random() * 50, v: 1800 + Math.random() * 1600 }));
-  const motes = [];
-  const t0 = performance.now();
-  let alive = true;
-  const frame = (now) => {
-    if (!alive) return;
-    const p = Math.min(1, (now - t0) / D);
-    c.clearRect(0, 0, W, H);
-    c.lineWidth = 1.2;
-    rain.forEach((d) => {
-      d.y += d.v / 60;
-      d.x -= d.v / 60 * 0.22;
-      if (d.y > H + 60) { d.y = -60; d.x = Math.random() * W * 1.3; }
-      c.strokeStyle = 'rgba(220,231,242,.22)';
-      c.beginPath(); c.moveTo(d.x, d.y); c.lineTo(d.x + d.l * 0.22, d.y - d.l); c.stroke();
-    });
-    // shadow motes shed along the glide path
-    const gx = W * (-0.2 + 1.4 * p);
-    const gy = H * (0.62 - 0.4 * p);
-    for (let i = 0; i < 4; i++) motes.push({ x: gx + (Math.random() - .5) * W * .25, y: gy + (Math.random() - .5) * H * .25, r: 1 + Math.random() * 3, vx: -40 - Math.random() * 120, vy: (Math.random() - .5) * 60, life: 1 });
-    for (let i = motes.length - 1; i >= 0; i--) {
-      const m = motes[i];
-      m.x += m.vx / 60; m.y += m.vy / 60; m.life -= 0.018;
-      if (m.life <= 0) { motes.splice(i, 1); continue; }
-      c.fillStyle = `rgba(100,166,189,${m.life * 0.5})`;
-      c.beginPath(); c.arc(m.x, m.y, m.r, 0, 6.283); c.fill();
-    }
-    if (p < 1) requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
-  el.animate([{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .62 }, { opacity: 0 }], { duration: D, easing: 'linear' });
-  wing.animate([
-    { transform: 'translate(-75%,34%) scale(.26) rotate(-16deg)', opacity: 0 },
-    { transform: 'translate(-22%,8%) scale(.7) rotate(-6deg)', opacity: 1, offset: .3 },
-    { transform: 'translate(0,-2%) scale(1.15) rotate(0deg)', opacity: 1, offset: .5 },
-    { transform: 'translate(36%,-28%) scale(1.9) rotate(7deg)', opacity: .9, offset: .78 },
-    { transform: 'translate(75%,-58%) scale(2.7) rotate(12deg)', opacity: 0 }
-  ], { duration: D, easing: 'cubic-bezier(.4,0,.3,1)' });
-  setTimeout(() => { if (mid) mid(); }, D * 0.5);
-  setTimeout(() => {
-    alive = false;
-    el.classList.remove('is-on');
-    c.clearRect(0, 0, W, H);
-    flying = false;
-    resolve();
-  }, D);
-});
+const BAT_PATH = 'M100 12l6 10 6-4 1 13c8 3 12 10 12 19 15-9 37-14 75-10-12 8-18 18-22 32-6-7-14-9-22-6-5-6-13-7-19-2-6-5-12-3-15 6l-8 30-7-18-6-8-6 8-7 18-8-30c-3-9-9-11-15-6-6-5-14-4-19 2-8-3-16-1-22 6-4-14-10-24-22-32 38-4 60 1 75 10 0-9 4-16 12-19l1-13 6 4z';
 
-const jump = (hash) => {
+let gliding = false;
+export const glide = (mid) => {
+  const cv = $('#glide');
+  if (!cv || reducedMotion() || gliding) { mid(); return Promise.resolve(); }
+  gliding = true;
+  sfx.glide();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = window.innerWidth;
+  const H = window.innerHeight;
+  cv.width = Math.floor(W * dpr);
+  cv.height = Math.floor(H * dpr);
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cv.classList.add('on');
+  const bat = new Path2D(BAT_PATH);
+  const drops = Array.from({ length: 150 }, () => ({ x: Math.random() * (W + 200) - 100, y: Math.random() * H, l: 14 + Math.random() * 26, v: 1.4 + Math.random() * 1.6 }));
+  const parts = [];
+  const D = 1050;
+  const t0 = performance.now();
+  let fired = false;
+  return new Promise((resolve) => {
+    const frame = (now) => {
+      const t = clamp((now - t0) / D);
+      const a = (t < 0.3 ? t / 0.3 : t < 0.66 ? 1 : 1 - (t - 0.66) / 0.34) * 0.97;
+      ctx.clearRect(0, 0, W, H);
+      const g = ctx.createRadialGradient(W * 0.5, H * 0.42, 10, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
+      g.addColorStop(0, `rgba(142,202,230,${0.42 * a})`);
+      g.addColorStop(0.45, `rgba(26,36,51,${0.97 * a})`);
+      g.addColorStop(1, `rgba(5,7,10,${a})`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 0.5 * a;
+      for (let i = 0; i < 3; i++) {
+        const fx = ((t * 0.6 + i * 0.33) % 1) * (W + 600) - 300;
+        const fg = ctx.createRadialGradient(fx, H * (0.3 + i * 0.22), 10, fx, H * (0.3 + i * 0.22), 340);
+        fg.addColorStop(0, 'rgba(220,231,242,.25)');
+        fg.addColorStop(1, 'rgba(220,231,242,0)');
+        ctx.fillStyle = fg;
+        ctx.fillRect(0, 0, W, H);
+      }
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = `rgba(180,210,232,${0.35 * a})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      drops.forEach((d) => {
+        d.y += d.v * 14;
+        d.x -= d.v * 3;
+        if (d.y > H + 40) { d.y = -40; d.x = Math.random() * (W + 200); }
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x + 3, d.y + d.l);
+      });
+      ctx.stroke();
+      const e = t * t * (3 - 2 * t);
+      const bx = -0.25 * W + e * 1.5 * W;
+      const by = H * (0.78 - 0.5 * e) + Math.sin(t * Math.PI * 2) * 18;
+      const sc = (0.25 + 1.9 * Math.sin(Math.min(1, t * 1.05) * Math.PI * 0.62)) * (W / 1100);
+      const bank = (e - 0.5) * -0.5;
+      for (let i = 0; i < 5; i++) {
+        const side = Math.random() < 0.5 ? -1 : 1;
+        parts.push({ x: bx + side * 90 * sc * (0.5 + Math.random()), y: by + 5 * sc * Math.random(), vx: -3 - Math.random() * 3, vy: (Math.random() - 0.3) * 2, life: 1, r: 1 + Math.random() * 2.6, ice: Math.random() < 0.45 });
+      }
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.x += p.vx; p.y += p.vy; p.life -= 0.022;
+        if (p.life <= 0) { parts.splice(i, 1); continue; }
+        ctx.fillStyle = p.ice ? `rgba(142,202,230,${p.life * 0.8})` : `rgba(0,0,0,${p.life * 0.9})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * p.life + 0.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.rotate(bank);
+      ctx.scale(sc * 1.6, sc * 1.6);
+      ctx.translate(-100, -50);
+      ctx.shadowColor = 'rgba(142,202,230,.7)';
+      ctx.shadowBlur = 26;
+      ctx.fillStyle = '#000';
+      ctx.fill(bat);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(142,202,230,.9)';
+      ctx.fillRect(94, 30, 4, 1.6);
+      ctx.fillRect(102, 30, 4, 1.6);
+      ctx.restore();
+      if (!fired && t >= 0.5) { fired = true; mid(); }
+      if (t < 1) requestAnimationFrame(frame);
+      else {
+        ctx.clearRect(0, 0, W, H);
+        cv.classList.remove('on');
+        gliding = false;
+        resolve();
+      }
+    };
+    requestAnimationFrame(frame);
+  });
+};
+
+export const jump = (hash) => {
   const target = $(hash);
   if (!target) return;
   const go = () => {
@@ -198,109 +164,238 @@ const jump = (hash) => {
     history.replaceState(null, '', hash);
     target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
+    updateScrollUi();
   };
-  flight(go);
+  glide(go);
 };
 
-/* ---------- Utility belt dock (radial) ---------- */
-export const initBelt = () => {
+export const initNav = () => {
+  const links = $$('#nav a[href^="#"]');
   const belt = $('#belt');
-  const core = $('#belt-toggle');
-  if (!belt || !core) return;
-  const links = $$('#nav a');
-  /* Fan layout: items climb above the crest along a curve, each with its name always visible. */
-  const layout = () => {
-    const n = links.length || 1;
-    const step = Math.max(38, Math.min(54, (window.innerHeight - 190) / n));
-    links.forEach((el, i) => {
-      const k = n > 1 ? i / (n - 1) : 0;
-      el.style.setProperty('--x', `${(14 + 44 * Math.sin(Math.PI * k)).toFixed(1)}px`);
-      el.style.setProperty('--y', `${(-(70 + i * step)).toFixed(1)}px`);
-      el.style.setProperty('--i', String(i));
-    });
+  const toggle = $('#belt-toggle');
+  const setOpen = (open, silent) => {
+    belt.classList.toggle('is-compact', !open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!silent) sfx.bloom();
   };
-  layout();
-  addEventListener('resize', layout);
+  setOpen(!window.matchMedia('(max-width: 1199px)').matches, true);
+  toggle.addEventListener('click', () => setOpen(belt.classList.contains('is-compact')));
 
-  let pinned = false;
-  let closeT = 0;
-  const setOpen = (open) => {
-    belt.classList.toggle('is-open', open);
-    core.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (!open) pinned = false;
+  const reveal = $('#belt-reveal');
+  const hideBtn = $('#belt-hide');
+  const MENU_KEY = 'mr-menu';
+  const setShown = (show, silent) => {
+    belt.classList.toggle('is-hidden', !show);
+    belt.inert = !show;
+    reveal.classList.toggle('is-gone', show);
+    reveal.setAttribute('aria-expanded', show ? 'true' : 'false');
+    safeStore.set(MENU_KEY, show ? '1' : '0');
+    if (!silent) sfx.bloom();
   };
-  core.addEventListener('click', () => {
-    sfx.click();
-    const open = !belt.classList.contains('is-open');
-    pinned = open;
-    setOpen(open);
-  });
-  if (finePointer()) {
-    document.addEventListener('pointerover', (e) => {
-      const inside = e.target.closest && e.target.closest('#belt');
-      if (inside) {
-        clearTimeout(closeT);
-        if (!belt.classList.contains('is-open')) { setOpen(true); sfx.open(); }
-      } else if (belt.classList.contains('is-open') && !pinned) {
-        clearTimeout(closeT);
-        closeT = setTimeout(() => setOpen(false), 420);
-      }
-    });
-  }
-  document.addEventListener('pointerdown', (e) => {
-    if (belt.classList.contains('is-open') && !(e.target.closest && e.target.closest('#belt'))) setOpen(false);
-  });
+  setShown(safeStore.get(MENU_KEY) === '1', true);
+  reveal.addEventListener('click', () => { setShown(true); const first = $('#nav a'); if (first) first.focus({ preventScroll: true }); });
+  hideBtn.addEventListener('click', () => { setShown(false); reveal.focus({ preventScroll: true }); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && belt.classList.contains('is-open')) { setOpen(false); core.focus(); }
+    if (e.key === 'Escape' && !belt.classList.contains('is-hidden') && belt.contains(document.activeElement)) { setShown(false); reveal.focus({ preventScroll: true }); }
   });
-  links.forEach((a) => a.addEventListener('mouseenter', () => sfx.hover()));
+  document.addEventListener('pointerdown', (e) => {
+    if (belt.classList.contains('is-hidden')) return;
+    if (e.target.closest('#belt, #belt-reveal')) return;
+    setShown(false, true);
+  });
+  $('#nav').addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) setShown(false, true); });
 
-  // current-section readout
-  const now = $('#belt-now');
-  let curId = 'cover';
-  const readout = () => {
-    const i = Math.max(0, links.findIndex((a) => a.dataset.sec === curId));
-    if (now) { now.querySelector('b').textContent = String(i + 1).padStart(2, '0'); now.querySelector('span').textContent = t(`nav.${curId}`); }
-    links.forEach((a) => { if (a.dataset.sec === curId) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
-  };
-  onSection((id) => { curId = id; readout(); });
-  document.addEventListener('langchange', readout);
-  readout();
+  const secs = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver((es) => {
+    es.forEach((en) => {
+      if (!en.isIntersecting) return;
+      links.forEach((a) => {
+        const on = a.getAttribute('href') === `#${en.target.id}`;
+        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+      const cur = links.find((a) => a.getAttribute('href') === `#${en.target.id}`);
+      const lab = $('.alt-sec');
+      if (lab && cur) lab.textContent = cur.textContent.trim();
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach((s) => spy.observe(s));
 
-  // audio buttons
-  const musicBtn = $('#music-btn');
-  const sfxBtn = $('#sound-btn');
-  const sync = () => {
-    if (musicBtn) {
-      const on = isMusicOn();
-      musicBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      musicBtn.classList.toggle('is-off', !on);
-      musicBtn.classList.toggle('is-wait', on && !isUnlocked());
-      const s = musicBtn.querySelector('.sr-text');
-      if (s) s.textContent = on ? t('music.on') : t('music.off');
-    }
-    if (sfxBtn) {
-      sfxBtn.setAttribute('aria-pressed', isMuted() ? 'false' : 'true');
-      sfxBtn.classList.toggle('is-off', isMuted());
-      const s = sfxBtn.querySelector('.sr-text');
-      if (s) s.textContent = isMuted() ? t('sound.off') : t('sound.on');
-    }
-    belt.classList.toggle('is-armed', isPlaying());
-  };
-  if (musicBtn) musicBtn.addEventListener('click', () => { setMusic(!isMusicOn()); sfx.click(); });
-  if (sfxBtn) sfxBtn.addEventListener('click', () => setMuted(!isMuted()));
-  onAudioChange(sync);
-  document.addEventListener('langchange', sync);
-  sync();
-
-  // anchor links anywhere
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
     const hash = a.getAttribute('href');
     if (hash === '#' || hash === '#vault' || !$(hash)) return;
     e.preventDefault();
-    setOpen(false);
     jump(hash);
   });
+  $('#logo').addEventListener('click', () => { if (window.scrollY > 200) jump('#cover'); });
+  document.addEventListener('langchange', () => { const cur = links.find((a) => a.hasAttribute('aria-current')); const lab = $('.alt-sec'); if (lab && cur) lab.textContent = cur.textContent.trim(); });
+};
+
+const cutPx = () => (window.innerWidth <= 600 ? 22 : clamp(window.innerWidth * 0.044, 28, 64));
+
+let lastY = 0;
+let dir = 1;
+let moveTimer = null;
+const fleet = { roads: [], track: null };
+
+function updateScrollUi() {
+  const y = window.scrollY;
+  const vh = window.innerHeight;
+  const max = Math.max(1, document.documentElement.scrollHeight - vh);
+  const p = clamp(y / max);
+  const root = document.documentElement;
+  root.style.setProperty('--sy', String(Math.round(y)));
+  const alt = $('#altimeter');
+  if (alt) {
+    alt.style.setProperty('--p', p.toFixed(4));
+    $('.alt-val', alt).textContent = String(Math.round(p * 3000)).padStart(4, '0');
+  }
+  if (Math.abs(y - lastY) > 1) dir = y > lastY ? 1 : -1;
+  lastY = y;
+  fleet.roads.forEach((r) => {
+    const rect = r.el.getBoundingClientRect();
+    const pr = clamp((vh * 0.95 - rect.top) / (vh * 0.8));
+    r.car.style.left = `calc(${(pr * 100).toFixed(2)}% - ${(pr * 130).toFixed(1)}px)`;
+    r.car.classList.toggle('rev', dir < 0);
+    r.car.classList.add('moving');
+  });
+  if (fleet.track) {
+    const rect = fleet.track.el.getBoundingClientRect();
+    const pr = clamp((vh * 0.88 - rect.top) / (vh * 0.5));
+    fleet.track.pod.style.left = `calc(${(pr * 100).toFixed(2)}% - ${(pr * 92).toFixed(1)}px)`;
+    fleet.track.fill.style.width = `${(pr * 100).toFixed(1)}%`;
+    fleet.track.pod.classList.add('moving');
+    fleet.track.nodes.forEach((n, i) => n.classList.toggle('is-on', pr >= i / 3 - 0.02));
+  }
+  clearTimeout(moveTimer);
+  moveTimer = setTimeout(() => {
+    fleet.roads.forEach((r) => r.car.classList.remove('moving'));
+    if (fleet.track) fleet.track.pod.classList.remove('moving');
+  }, 160);
+}
+
+const setSlope = () => {
+  const deg = (-Math.atan(cutPx() / window.innerWidth) * 180) / Math.PI;
+  document.documentElement.style.setProperty('--slope', `${deg.toFixed(3)}deg`);
+};
+
+export const initFleet = () => {
+  $$('.sec').forEach((sec) => {
+    if (sec.querySelector(':scope > .road')) return;
+    const road = document.createElement('div');
+    road.className = 'road';
+    road.setAttribute('aria-hidden', 'true');
+    road.innerHTML = '<span class="road-line"></span><span class="tumbler"><i class="beam"></i><svg viewBox="0 0 130 46"><use href="#i-tumbler"/></svg></span>';
+    sec.prepend(road);
+    fleet.roads.push({ el: road, car: $('.tumbler', road) });
+  });
+  setSlope();
+  window.addEventListener('resize', () => { setSlope(); updateScrollUi(); });
+  let raf = 0;
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; updateScrollUi(); }); }, { passive: true });
+  updateScrollUi();
+};
+
+export const bindPlanTrack = () => {
+  const el = $('.plan-track');
+  if (!el) { fleet.track = null; return; }
+  fleet.track = { el, pod: $('.batpod', el), fill: $('.pt-fill', el), nodes: $$('.pt-node', el) };
+  updateScrollUi();
+};
+
+const FX_SEL = '.pillar,.target,.story-panel,.plan-step,.hki-card,.pub,.award,.lang-card,.prog,.cv,.crow,.assess-item,.stat,.philo,.ready-detail,.kp,.knum,.cform';
+const NOTILT = '.stat,.knum,.story-panel,.plan-step,.cform';
+const INK_SEL = '.pillar,.target,.ready-detail,.cform,.philo,.hki-card,.kp,.crow,.lang-card,.cv,.pub,.award,.prog';
+const RV_SEL = '.story-panel,.target,.pillar,.assess-item,.plan-step,.hki-card,.pub,.award,.lang-card,.prog,.cv,.crow,.ready-detail,.cform,.philo,.kp,.knum,.bubble,.book-stage,.vid,.qr,.plan-track';
+const FADE_SEL = '.tile,.ph';
+
+let rvObs = null;
+const inkObs = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver((es) => es.forEach((en) => sizeInk(en.target)));
+
+function sizeInk(el) {
+  const svg = el.querySelector(':scope > .ink');
+  if (!svg) return;
+  const w = el.offsetWidth;
+  const h = el.offsetHeight;
+  const rect = svg.firstChild;
+  rect.setAttribute('x', '1.5');
+  rect.setAttribute('y', '1.5');
+  rect.setAttribute('width', String(Math.max(0, w - 3)));
+  rect.setAttribute('height', String(Math.max(0, h - 3)));
+  svg.style.setProperty('--p', String(Math.round(2 * (w + h) - 12)));
+}
+
+const attachInk = (el) => {
+  if (el.querySelector(':scope > .ink')) return;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'ink');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.append(document.createElementNS(NS, 'rect'));
+  el.append(svg);
+  sizeInk(el);
+  if (inkObs) inkObs.observe(el);
+};
+
+const attachFx = (el) => {
+  if (el.querySelector(':scope > .fxw')) return;
+  el.classList.add('fx-card');
+  if (!el.matches(NOTILT)) el.setAttribute('data-tilt', '');
+  const w = document.createElement('div');
+  w.className = 'fxw';
+  w.setAttribute('aria-hidden', 'true');
+  w.innerHTML = '<i class="shine"></i>';
+  el.append(w);
+};
+
+export const scan = (root = document) => {
+  if (!rvObs) {
+    rvObs = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting || en.boundingClientRect.top < 0) { en.target.classList.add('is-in'); rvObs.unobserve(en.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }
+  const quick = reducedMotion();
+  $$(INK_SEL, root).forEach(attachInk);
+  $$(FX_SEL, root).forEach(attachFx);
+  [[RV_SEL, 'rv'], [FADE_SEL, 'rv-fade']].forEach(([sel, cls]) => {
+    $$(sel, root).forEach((el) => {
+      if (el.dataset.rv) return;
+      el.dataset.rv = '1';
+      const idx = Array.prototype.indexOf.call(el.parentElement ? el.parentElement.children : [], el);
+      el.style.setProperty('--d', String(Math.max(0, idx) % 8));
+      el.classList.add(cls);
+      if (quick) el.classList.add('is-in'); else rvObs.observe(el);
+    });
+  });
+};
+
+export const labelPages = () => {
+  const heads = $$('.sec-head');
+  heads.forEach((hd, i) => {
+    let pg = hd.querySelector('.pg');
+    if (!pg) { pg = document.createElement('span'); pg.className = 'pg'; pg.setAttribute('aria-hidden', 'true'); hd.prepend(pg); }
+    pg.textContent = `${t('novel.page')} ${String(i + 2).padStart(2, '0')} / ${String(heads.length + 1).padStart(2, '0')}`;
+  });
+};
+
+export const initFx = () => {
+  document.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest && e.target.closest('.fx-card');
+    if (!el || reducedMotion()) return;
+    const w = el.querySelector(':scope > .fxw');
+    if (!w) return;
+    const r = el.getBoundingClientRect();
+    const d = document.createElement('span');
+    d.className = 'rip';
+    d.style.left = `${e.clientX - r.left}px`;
+    d.style.top = `${e.clientY - r.top}px`;
+    w.append(d);
+    setTimeout(() => d.remove(), 720);
+  }, { passive: true });
+  initFleet();
+  scan();
+  labelPages();
+  document.addEventListener('rendered', () => { scan(); bindPlanTrack(); });
+  document.addEventListener('langchange', labelPages);
+  bindPlanTrack();
 };

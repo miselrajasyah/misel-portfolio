@@ -22,8 +22,8 @@ export const getLang = () => current;
 export const t = (key) => (ui[current] && ui[current][key]) || ui.en[key] || key;
 export const L = (obj) => {
   if (obj == null) return '';
-  if (typeof obj === 'string') return obj;
-  return obj[current] || obj.en || obj.id || '';
+  const out = typeof obj === 'string' ? obj : (obj[current] || obj.en || obj.id || '');
+  return out === 'null' || out === 'undefined' ? '' : String(out);
 };
 
 export const applyStatic = (root = document) => {
