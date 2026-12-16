@@ -194,7 +194,6 @@ const jump = (hash) => {
   const target = $(hash);
   if (!target) return;
   const go = () => {
-    if (window.cbGo && window.cbGo(hash)) { history.replaceState(null, '', hash); return; }
     target.scrollIntoView({ behavior: 'auto', block: 'start' });
     history.replaceState(null, '', hash);
     target.setAttribute('tabindex', '-1');

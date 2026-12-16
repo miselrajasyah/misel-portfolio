@@ -90,3 +90,45 @@
   .stats{grid-template-columns:1fr}
   .hero-title{font-size:2.5rem}
 }
+
+/* ===== Phone UX: sticky section bar, 2-col gallery, comfortable tap targets ===== */
+.mnav{display:none}
+@media (max-width:700px){
+  html{scroll-padding-top:56px}
+  body{padding-top:52px}
+  .mnav{display:flex;position:fixed;inset:0 0 auto 0;z-index:60;height:52px;align-items:stretch;background:rgba(5,8,12,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--glass-2);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .mnav-chips{flex:1;display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none;padding:0 .4rem;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .mnav-chips::-webkit-scrollbar{display:none}
+  .mnav-chips a{flex:none;display:flex;align-items:center;padding:0 .85rem;font:600 .74rem/1 var(--f-hud);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;scroll-snap-align:start;white-space:nowrap}
+  .mnav-chips a.is-on{color:var(--ice-2);border-bottom-color:var(--ice)}
+  .mnav-lang{flex:none;min-width:70px;margin:7px 8px 7px 0;padding:0 .7rem;background:var(--graphite);color:var(--ice-2);border:1px solid var(--ink-line);font:700 .74rem/1 var(--f-hud);letter-spacing:.08em}
+  .mnav-lang:active{background:var(--ice);color:var(--ink)}
+  .belt-tools{left:62px}
+
+  /* gallery: two columns instead of one very long column */
+  .ggrid{columns:2 140px;column-gap:.55rem;margin-top:1rem}
+  .ggrid .ph{margin-bottom:.55rem}
+  .ggrid .ph figcaption,.ggrid .ph-cap{font-size:.72rem;line-height:1.3;padding:.4rem .5rem}
+
+  /* tap targets */
+  .btn,.chip,.tab{min-height:44px}
+  .chips{gap:.45rem}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+  .tabs .tab{padding:.7rem .4rem;font-size:.86rem;text-align:center}
+
+  /* awards and publications: compact, scannable cards */
+  .award{grid-template-columns:1fr;gap:.35rem;padding:.9rem 1rem}
+  .award-year{font-size:1.9rem;line-height:1}
+  .pub{padding:1rem 1.05rem}
+  .pub h3{font-size:1.08rem;line-height:1.3}
+  .pub-meta{font-size:.74rem}
+  .pub-auth{font-size:.88rem;color:var(--muted)}
+  .pub-list{gap:.8rem}
+  .pub .btn{width:100%;justify-content:center}
+}
+@media (max-width:700px){
+  .cover{padding-top:1rem}
+  .cover-figure,.cover-grid .cover-figure{width:min(62%,240px)!important;margin-inline:auto!important}
+  .cover-figure img{max-height:34svh;object-fit:cover}
+  .hero-title{font-size:clamp(2.5rem,14vw,3.6rem)}
+}

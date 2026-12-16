@@ -49,6 +49,24 @@ export const copyrights = [
 
 export const publications = [
   {
+    id: 'pub-bersihin',
+    year: 2026,
+    date: L('Jun 2026', 'Jun 2026', '2026年6月'),
+    title: 'Jika Lima Pemuda Bisa Mengangkat 351 Ton Sampah dalam 7 Hari, Mengapa Negara Butuh Puluhan Tahun? Menggagas BERSIH.IN sebagai Ekosistem Digital Penjaga Sungai Indonesia',
+    venue: 'ResearchGate (Research Proposal)',
+    authors: 'Misel Rajasyah Hadi Putra, Dewi Retno Dewanti, Khalida Maulidia',
+    url: 'https://doi.org/10.13140/RG.2.2.23577.79204'
+  },
+  {
+    id: 'pub-aicritical',
+    year: 2026,
+    date: L('Mei 2026', 'May 2026', '2026年5月'),
+    title: 'Kajian Kritis Platform AI dan Urgensi Cakap sebagai Jawaban atas Krisis Critical Thinking Siswa Generasi Copy-Paste menuju Society 5.0',
+    venue: 'ResearchGate (Research Proposal)',
+    authors: 'Misel Rajasyah Hadi Putra, Dewi Retno Dewanti, Ahmad Yusronil Wafi',
+    url: 'https://doi.org/10.13140/RG.2.2.30288.67840'
+  },
+  {
     id: 'pub-python',
     year: 2025,
     date: L('Nov 2025', 'Nov 2025', '2025年11月'),
@@ -56,6 +74,15 @@ export const publications = [
     venue: 'MATHEdunesa',
     authors: 'Misel Rajasyah Hadi Putra, Tatag Yuli Eko Siswono, Novita Vindri Harini',
     url: 'https://ejournal.unesa.ac.id/index.php/mathedunesa/article/view/67265'
+  },
+  {
+    id: 'pub-greenwash',
+    year: 2025,
+    date: L('Nov 2025', 'Nov 2025', '2025年11月'),
+    title: 'Akankah Transparansi Digital Mengakhiri Era Greenwashing? Menelusuri Potensi Platform Pengawasan Kolaboratif dalam Transformasi Green Audit',
+    venue: 'ResearchGate (Research Proposal)',
+    authors: 'Misel Rajasyah Hadi Putra, Wardatus Saniyyah, Aminnul Khafid',
+    url: 'https://doi.org/10.13140/RG.2.2.29974.10563/1'
   },
   {
     id: 'pub-floodguard',
@@ -83,6 +110,24 @@ export const publications = [
     venue: 'ResearchGate',
     authors: 'Misel Rajasyah Hadi Putra, Achmad Ghozi Khoiruddin, Olinda Maharani Aqilla Putri, Shofan Fiangga',
     url: 'https://doi.org/10.13140/RG.2.2.26560.60164'
+  },
+  {
+    id: 'pub-prasada',
+    year: 2024,
+    date: L('Jan 2024', 'Jan 2024', '2024年1月'),
+    title: 'The Influence of Power on Decisions Constitutional Court (MK) Concerning the Age Limit for Vice Presidential Candidates in 2023',
+    venue: 'Jurnal Hukum Prasada 11(1):37-45',
+    authors: 'Misel Rajasyah Hadi Putra, Doni Hendrik, Nilma Suryani',
+    url: 'https://doi.org/10.22225/jhp.11.1.2024.37-45'
+  },
+  {
+    id: 'pub-nagari',
+    year: 2024,
+    date: L('Feb 2024', 'Feb 2024', '2024年2月'),
+    title: "The Behind Discourse on the Extension of the President's Term of Office",
+    venue: 'Nagari Law Review 7(2):420-429',
+    authors: 'Misel Rajasyah Hadi Putra, Nilma Suryani',
+    url: 'https://doi.org/10.25077/nalrev.v.7.i.2.p.420-429.2023'
   }
 ];
 

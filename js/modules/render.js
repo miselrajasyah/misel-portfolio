@@ -296,8 +296,7 @@ const renderPubs = () => h('div', { class: 'pubs' },
     h('p', { class: 'pub-meta', text: `${L(p.date)}  |  ${p.venue}` }),
     h('h3', { text: p.title }),
     h('p', { class: 'pub-auth' }, h('span', { text: `${t('pub.authors')}: ` }), p.authors),
-    h('a', { class: 'btn btn-ghost btn-sm', href: p.url, target: '_blank', rel: 'noopener' }, svgIcon('i-external'), t('pub.link'))))),
-  h('p', { class: 'note', text: t('pub.more') }));
+    h('a', { class: 'btn btn-ghost btn-sm', href: p.url, target: '_blank', rel: 'noopener' }, svgIcon('i-external'), t('pub.link'))))));
 
 const renderAwards = () => {
   const f = ui.awardsFilter;
